@@ -1,0 +1,7 @@
+{
+  "ravennest.config.title": "RavenNest Config",
+  "ravennest.config.category.general": "General",
+  "ravennest.config.group.features": "Features",
+  "ravennest.config.no_features": "No features registered yet.",
+  "ravennest.config.feature.description": "Toggles the \"%s\" feature."
+}

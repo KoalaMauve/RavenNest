@@ -1,0 +1,41 @@
+{
+	"schemaVersion": 1,
+	"id": "ravennest",
+	"version": "${version}",
+	"name": "RavenNest",
+	"description": "A client-side utility mod for RavenNest.",
+	"authors": [
+		"KoalaMauve"
+	],
+	"contact": {
+		"homepage": "https://github.com/KoalaMauve/RavenNest",
+		"sources": "https://github.com/KoalaMauve/RavenNest"
+	},
+	"license": "GPL-3.0",
+	"icon": "assets/ravennest/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"dev.ravennest.client.RavenNestClient"
+		],
+		"modmenu": [
+			"dev.ravennest.client.config.ModMenuIntegration"
+		]
+	},
+	"mixins": [
+		{
+			"config": "ravennest.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*",
+		"yet_another_config_lib_v3": "*"
+	},
+	"suggests": {
+		"modmenu": "*"
+	}
+}

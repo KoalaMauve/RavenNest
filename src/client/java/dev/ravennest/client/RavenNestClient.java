@@ -1,0 +1,29 @@
+package dev.ravennest.client;
+
+import dev.ravennest.client.command.ConfigCommand;
+import dev.ravennest.client.config.RavenNestConfig;
+import dev.ravennest.client.feature.FeatureRegistry;
+import dev.ravennest.client.feature.rarity.ItemRarityFeature;
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
+import net.minecraft.resources.Identifier;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+public class RavenNestClient implements ClientModInitializer {
+	public static final String MOD_ID = "ravennest";
+	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
+
+	@Override
+	public void onInitializeClient() {
+		RavenNestConfig.HANDLER.load();
+		FeatureRegistry.register(ItemRarityFeature.INSTANCE);
+		FeatureRegistry.applyInitialStates();
+
+		ClientCommandRegistrationCallback.EVENT.register(ConfigCommand::register);
+	}
+
+	public static Identifier id(String path) {
+		return Identifier.fromNamespaceAndPath(MOD_ID, path);
+	}
+}
