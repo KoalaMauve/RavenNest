@@ -204,28 +204,39 @@ public final class RavenNestConfigScreen {
 			.build());
 
 		Feature damageTrackerFeature = DamageTrackerFeature.INSTANCE;
+		Option<Boolean> damageTrackerOption = Option.<Boolean>createBuilder()
+			.name(Component.translatable(damageTrackerFeature.getNameKey()))
+			.description(OptionDescription.of(Component.translatable(damageTrackerFeature.getDescriptionKey())))
+			.binding(
+				damageTrackerFeature.isEnabledByDefault(),
+				() -> FeatureRegistry.isEnabled(damageTrackerFeature),
+				enabled -> FeatureRegistry.setEnabled(damageTrackerFeature, enabled))
+			.controller(TickBoxControllerBuilder::create)
+			.build();
+
+		Option<DpsHudPosition> dpsHudPositionOption = Option.<DpsHudPosition>createBuilder()
+			.name(Component.translatable("ravennest.config.damage_tracking.hud_position"))
+			.description(OptionDescription.of(Component.translatable("ravennest.config.damage_tracking.hud_position.description")))
+			.binding(
+				DpsHudPosition.UPPER_LEFT,
+				() -> RavenNestConfig.HANDLER.instance().dpsHudPosition,
+				value -> RavenNestConfig.HANDLER.instance().dpsHudPosition = value)
+			.available(damageTrackerOption.pendingValue())
+			.controller(option -> EnumControllerBuilder.create(option)
+				.enumClass(DpsHudPosition.class)
+				.formatValue(value -> Component.translatable(value.getNameKey())))
+			.build();
+
+		damageTrackerOption.addEventListener((option, event) -> {
+			if (event == OptionEventListener.Event.STATE_CHANGE) {
+				dpsHudPositionOption.setAvailable(option.pendingValue());
+			}
+		});
+
 		category.group(OptionGroup.createBuilder()
 			.name(Component.translatable("ravennest.config.group.damage_tracking"))
-			.option(Option.<Boolean>createBuilder()
-				.name(Component.translatable(damageTrackerFeature.getNameKey()))
-				.description(OptionDescription.of(Component.translatable(damageTrackerFeature.getDescriptionKey())))
-				.binding(
-					damageTrackerFeature.isEnabledByDefault(),
-					() -> FeatureRegistry.isEnabled(damageTrackerFeature),
-					enabled -> FeatureRegistry.setEnabled(damageTrackerFeature, enabled))
-				.controller(TickBoxControllerBuilder::create)
-				.build())
-			.option(Option.<DpsHudPosition>createBuilder()
-				.name(Component.translatable("ravennest.config.damage_tracking.hud_position"))
-				.description(OptionDescription.of(Component.translatable("ravennest.config.damage_tracking.hud_position.description")))
-				.binding(
-					DpsHudPosition.UPPER_LEFT,
-					() -> RavenNestConfig.HANDLER.instance().dpsHudPosition,
-					value -> RavenNestConfig.HANDLER.instance().dpsHudPosition = value)
-				.controller(option -> EnumControllerBuilder.create(option)
-					.enumClass(DpsHudPosition.class)
-					.formatValue(value -> Component.translatable(value.getNameKey())))
-				.build())
+			.option(damageTrackerOption)
+			.option(dpsHudPositionOption)
 			.build());
 
 		return YetAnotherConfigLib.createBuilder()
