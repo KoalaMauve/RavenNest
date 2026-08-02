@@ -13,6 +13,7 @@ import dev.ravennest.client.feature.Feature;
 import dev.ravennest.client.feature.FeatureRegistry;
 import dev.ravennest.client.feature.rarity.ItemRarity;
 import dev.ravennest.client.feature.rarity.ItemRarityFeature;
+import dev.ravennest.client.feature.sellprice.ItemSellPriceFeature;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
@@ -40,7 +41,7 @@ public final class RavenNestConfigScreen {
 			if (feature == ItemRarityFeature.INSTANCE) {
 				Option<Boolean> itemRarityOption = Option.<Boolean>createBuilder()
 					.name(Component.translatable(feature.getNameKey()))
-					.description(OptionDescription.of(Component.translatable("ravennest.config.feature.description", Component.translatable(feature.getNameKey()))))
+					.description(OptionDescription.of(Component.translatable(feature.getDescriptionKey())))
 					.binding(
 						feature.isEnabledByDefault(),
 						() -> FeatureRegistry.isEnabled(feature),
@@ -112,10 +113,46 @@ public final class RavenNestConfigScreen {
 				continue;
 			}
 
+			if (feature == ItemSellPriceFeature.INSTANCE) {
+				Option<Boolean> itemSellPriceOption = Option.<Boolean>createBuilder()
+					.name(Component.translatable(feature.getNameKey()))
+					.description(OptionDescription.of(Component.translatable(feature.getDescriptionKey())))
+					.binding(
+						feature.isEnabledByDefault(),
+						() -> FeatureRegistry.isEnabled(feature),
+						enabled -> FeatureRegistry.setEnabled(feature, enabled))
+					.controller(TickBoxControllerBuilder::create)
+					.build();
+
+				Option<Color> itemSellPriceColorOption = Option.<Color>createBuilder()
+					.name(Component.translatable("ravennest.config.item_sell_price.color"))
+					.description(OptionDescription.of(Component.translatable("ravennest.config.item_sell_price.color.description")))
+					.binding(
+						new Color(0xFFCE47),
+						() -> new Color(RavenNestConfig.HANDLER.instance().itemSellPriceColor),
+						color -> RavenNestConfig.HANDLER.instance().itemSellPriceColor = color.getRGB() & 0xFFFFFF)
+					.available(itemSellPriceOption.pendingValue())
+					.controller(option -> ColorControllerBuilder.create(option).allowAlpha(false))
+					.build();
+
+				itemSellPriceOption.addEventListener((option, event) -> {
+					if (event == OptionEventListener.Event.STATE_CHANGE) {
+						itemSellPriceColorOption.setAvailable(option.pendingValue());
+					}
+				});
+
+				category.group(OptionGroup.createBuilder()
+					.name(Component.translatable("ravennest.config.group.item_sell_price"))
+					.option(itemSellPriceOption)
+					.option(itemSellPriceColorOption)
+					.build());
+				continue;
+			}
+
 			hasGeneralFeatures = true;
 			features.option(Option.<Boolean>createBuilder()
 				.name(Component.translatable(feature.getNameKey()))
-				.description(OptionDescription.of(Component.translatable("ravennest.config.feature.description", Component.translatable(feature.getNameKey()))))
+				.description(OptionDescription.of(Component.translatable(feature.getDescriptionKey())))
 				.binding(
 					feature.isEnabledByDefault(),
 					() -> FeatureRegistry.isEnabled(feature),

@@ -8,6 +8,11 @@ public interface Feature {
 	// Translation key used in the config screen
 	String getNameKey();
 
+	// Translation key used for the config description
+	default String getDescriptionKey() {
+		return getNameKey() + ".description";
+	}
+
 	default boolean isEnabledByDefault() {
 		return true;
 	}

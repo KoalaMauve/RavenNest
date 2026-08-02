@@ -3,12 +3,14 @@
   "ravennest.config.category.general": "General",
   "ravennest.config.group.features": "Features",
   "ravennest.config.group.item_rarity": "Item Rarity",
+  "ravennest.config.group.item_sell_price": "Item Sell Price",
   "ravennest.config.no_features": "No features registered yet.",
-  "ravennest.config.feature.description": "Enable or disable %s.",
+  "ravennest.config.item_sell_price.color": "Overlay Color",
+  "ravennest.config.item_sell_price.color.description": "Set the text color used by the item sell price overlay.",
   "ravennest.config.item_rarity.hotbar": "Hotbar Item Rarity Background",
-  "ravennest.config.item_rarity.hotbar.description": "Show the rarity background in the hotbar.",
+  "ravennest.config.item_rarity.hotbar.description": "Show the item rarity background in the hotbar.",
   "ravennest.config.item_rarity.inventory": "Inventory and Screen Item Rarity Background",
-  "ravennest.config.item_rarity.inventory.description": "Show the rarity background in inventory, menu, shop and container screens.",
+  "ravennest.config.item_rarity.inventory.description": "Show the item rarity background in inventory, menu, shop and container screens.",
   "ravennest.config.item_rarity.color.description": "Set the background color for %s Rarity.",
   "ravennest.config.item_rarity.color.common": "Common Rarity Background Color",
   "ravennest.config.item_rarity.color.uncommon": "Uncommon Rarity BackgroundColor",
@@ -16,5 +18,8 @@
   "ravennest.config.item_rarity.color.epic": "Epic Color Rarity Background",
   "ravennest.config.item_rarity.color.legendary": "Legendary Rarity Background Color",
   "ravennest.config.item_rarity.color.mythic": "Mythic Color Rarity Background",
-  "ravennest.feature.item_rarity_background": "Item Rarity Background"
+  "ravennest.feature.item_rarity_background": "Item Rarity Background",
+  "ravennest.feature.item_rarity_background.description": "Show rarity-colored backgrounds behind item.",
+  "ravennest.feature.item_sell_price_overlay": "Inventory Sell Price Overlay",
+  "ravennest.feature.item_sell_price_overlay.description": "Show the item sell price on items.\nWorks on items in the inventory, menu, shop and container screens."
 }

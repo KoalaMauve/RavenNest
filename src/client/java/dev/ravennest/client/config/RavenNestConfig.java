@@ -48,4 +48,7 @@ public class RavenNestConfig {
 
 	@SerialEntry
 	public int itemRarityMythicColor = ItemRarity.MYTHIC.getDefaultRgb();
+
+	@SerialEntry
+	public int itemSellPriceColor = 0xFFCE47;
 }

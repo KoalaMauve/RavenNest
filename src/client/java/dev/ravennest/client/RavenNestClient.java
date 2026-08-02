@@ -4,6 +4,7 @@ import dev.ravennest.client.command.ConfigCommand;
 import dev.ravennest.client.config.RavenNestConfig;
 import dev.ravennest.client.feature.FeatureRegistry;
 import dev.ravennest.client.feature.rarity.ItemRarityFeature;
+import dev.ravennest.client.feature.sellprice.ItemSellPriceFeature;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.minecraft.resources.Identifier;
@@ -18,6 +19,7 @@ public class RavenNestClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		RavenNestConfig.HANDLER.load();
 		FeatureRegistry.register(ItemRarityFeature.INSTANCE);
+		FeatureRegistry.register(ItemSellPriceFeature.INSTANCE);
 		FeatureRegistry.applyInitialStates();
 
 		ClientCommandRegistrationCallback.EVENT.register(ConfigCommand::register);
