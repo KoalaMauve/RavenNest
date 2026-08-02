@@ -1,6 +1,5 @@
 package dev.ravennest.client.mixin;
 
-import dev.ravennest.client.feature.FeatureRegistry;
 import dev.ravennest.client.feature.rarity.ItemRarityBackgroundRenderer;
 import dev.ravennest.client.feature.rarity.ItemRarityFeature;
 import net.minecraft.client.DeltaTracker;
@@ -26,7 +25,7 @@ public abstract class GuiMixin {
 		int seed,
 		CallbackInfo ci
 	) {
-		if (!FeatureRegistry.isEnabled(ItemRarityFeature.INSTANCE)) {
+		if (!ItemRarityFeature.isHotbarEnabled()) {
 			return;
 		}
 

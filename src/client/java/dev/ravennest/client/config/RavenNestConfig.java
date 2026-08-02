@@ -23,4 +23,10 @@ public class RavenNestConfig {
 
 	@SerialEntry
 	public Map<String, Boolean> featureStates = new LinkedHashMap<>();
+
+	@SerialEntry
+	public boolean itemRarityHotbarEnabled = true;
+
+	@SerialEntry
+	public boolean itemRarityInventoryEnabled = true;
 }

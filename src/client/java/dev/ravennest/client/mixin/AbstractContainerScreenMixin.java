@@ -1,6 +1,5 @@
 package dev.ravennest.client.mixin;
 
-import dev.ravennest.client.feature.FeatureRegistry;
 import dev.ravennest.client.feature.rarity.ItemRarityBackgroundRenderer;
 import dev.ravennest.client.feature.rarity.ItemRarityFeature;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -15,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class AbstractContainerScreenMixin {
 	@Inject(method = "extractSlot", at = @At("HEAD"))
 	private void ravennest$renderRarityBackground(GuiGraphicsExtractor guiGraphics, Slot slot, int mouseX, int mouseY, CallbackInfo ci) {
-		if (FeatureRegistry.isEnabled(ItemRarityFeature.INSTANCE)) {
+		if (ItemRarityFeature.isInventoryEnabled()) {
 			ItemRarityBackgroundRenderer.render(guiGraphics, slot);
 		}
 	}

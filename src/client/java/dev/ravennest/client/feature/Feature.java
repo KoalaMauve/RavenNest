@@ -5,8 +5,8 @@ public interface Feature {
 	// Unique Id used as the config key
 	String getId();
 
-	// Name shown in YACL config screen
-	String getDisplayName();
+	// Translation key used in the config screen
+	String getNameKey();
 
 	default boolean isEnabledByDefault() {
 		return true;
