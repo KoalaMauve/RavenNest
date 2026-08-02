@@ -8,9 +8,13 @@ import dev.isxander.yacl3.api.OptionEventListener;
 import dev.isxander.yacl3.api.OptionGroup;
 import dev.isxander.yacl3.api.YetAnotherConfigLib;
 import dev.isxander.yacl3.api.controller.ColorControllerBuilder;
+import dev.isxander.yacl3.api.controller.DoubleSliderControllerBuilder;
+import dev.isxander.yacl3.api.controller.EnumControllerBuilder;
 import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
 import dev.ravennest.client.feature.Feature;
 import dev.ravennest.client.feature.FeatureRegistry;
+import dev.ravennest.client.feature.dpm.DamageTrackerFeature;
+import dev.ravennest.client.feature.dpm.DpsHudPosition;
 import dev.ravennest.client.feature.rarity.ItemRarity;
 import dev.ravennest.client.feature.rarity.ItemRarityFeature;
 import dev.ravennest.client.feature.sellprice.ItemSellPriceFeature;
@@ -151,6 +155,10 @@ public final class RavenNestConfigScreen {
 				continue;
 			}
 
+			if (feature == DamageTrackerFeature.INSTANCE) {
+				continue;
+			}
+
 			hasGeneralFeatures = true;
 			features.option(Option.<Boolean>createBuilder()
 				.name(Component.translatable(feature.getNameKey()))
@@ -195,12 +203,81 @@ public final class RavenNestConfigScreen {
 				.build())
 			.build());
 
+		Feature damageTrackerFeature = DamageTrackerFeature.INSTANCE;
+		category.group(OptionGroup.createBuilder()
+			.name(Component.translatable("ravennest.config.group.damage_tracking"))
+			.option(Option.<Boolean>createBuilder()
+				.name(Component.translatable(damageTrackerFeature.getNameKey()))
+				.description(OptionDescription.of(Component.translatable(damageTrackerFeature.getDescriptionKey())))
+				.binding(
+					damageTrackerFeature.isEnabledByDefault(),
+					() -> FeatureRegistry.isEnabled(damageTrackerFeature),
+					enabled -> FeatureRegistry.setEnabled(damageTrackerFeature, enabled))
+				.controller(TickBoxControllerBuilder::create)
+				.build())
+			.option(Option.<DpsHudPosition>createBuilder()
+				.name(Component.translatable("ravennest.config.damage_tracking.hud_position"))
+				.description(OptionDescription.of(Component.translatable("ravennest.config.damage_tracking.hud_position.description")))
+				.binding(
+					DpsHudPosition.UPPER_LEFT,
+					() -> RavenNestConfig.HANDLER.instance().dpsHudPosition,
+					value -> RavenNestConfig.HANDLER.instance().dpsHudPosition = value)
+				.controller(option -> EnumControllerBuilder.create(option)
+					.enumClass(DpsHudPosition.class)
+					.formatValue(value -> Component.translatable(value.getNameKey())))
+				.build())
+			.build());
+
 		return YetAnotherConfigLib.createBuilder()
 			.title(Component.translatable("ravennest.config.title"))
 			.category(category.build())
+			.category(buildExpertCategory())
 			.save(RavenNestConfig.HANDLER::save)
 			.build()
 			.generateScreen(parent);
+	}
+
+	private static ConfigCategory buildExpertCategory() {
+		return ConfigCategory.createBuilder()
+			.name(Component.translatable("ravennest.config.category.expert"))
+			.group(OptionGroup.createBuilder()
+				.name(Component.translatable("ravennest.config.group.dps_detection"))
+				.description(OptionDescription.of(Component.translatable("ravennest.config.group.dps_detection.description")))
+				.option(Option.<Double>createBuilder()
+					.name(Component.translatable("ravennest.config.dps_detection.scan_radius"))
+					.description(OptionDescription.of(Component.translatable("ravennest.config.dps_detection.scan_radius.description")))
+					.binding(
+						4.0,
+						() -> RavenNestConfig.HANDLER.instance().dpsScanRadius,
+						value -> RavenNestConfig.HANDLER.instance().dpsScanRadius = value)
+					.controller(option -> DoubleSliderControllerBuilder.create(option)
+						.range(0.0, 10.0)
+						.step(0.5))
+					.build())
+				.option(Option.<Double>createBuilder()
+					.name(Component.translatable("ravennest.config.dps_detection.max_angle"))
+					.description(OptionDescription.of(Component.translatable("ravennest.config.dps_detection.max_angle.description")))
+					.binding(
+						90.0,
+						() -> RavenNestConfig.HANDLER.instance().dpsMaxAngleDegrees,
+						value -> RavenNestConfig.HANDLER.instance().dpsMaxAngleDegrees = value)
+					.controller(option -> DoubleSliderControllerBuilder.create(option)
+						.range(0.0, 180.0)
+						.step(1.0))
+					.build())
+				.option(Option.<Double>createBuilder()
+					.name(Component.translatable("ravennest.config.dps_detection.window_seconds"))
+					.description(OptionDescription.of(Component.translatable("ravennest.config.dps_detection.window_seconds.description")))
+					.binding(
+						5.0,
+						() -> RavenNestConfig.HANDLER.instance().dpsWindowSeconds,
+						value -> RavenNestConfig.HANDLER.instance().dpsWindowSeconds = value)
+					.controller(option -> DoubleSliderControllerBuilder.create(option)
+						.range(1.0, 10.0)
+						.step(0.5))
+					.build())
+				.build())
+			.build();
 	}
 
 	private static void setRarityColor(ItemRarity rarity, int rgb) {
