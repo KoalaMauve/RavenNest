@@ -66,7 +66,8 @@ public final class ItemSellPriceAnalyzer {
 
 			if (object.has("text") && object.has("extra")) {
 				String text = object.get("text").getAsString();
-				if (NUMERIC_TEXT.matcher(text).matches() && containsCrowns(object.get("extra"))) {
+				boolean isExactlyOne = isExactlyOne(text);
+				if (NUMERIC_TEXT.matcher(text).matches() && containsCrowns(object.get("extra"), isExactlyOne)) {
 					return Optional.of(text);
 				}
 			}
@@ -93,24 +94,28 @@ public final class ItemSellPriceAnalyzer {
 		return Optional.empty();
 	}
 
-	private static boolean containsCrowns(JsonElement element) {
+	private static boolean containsCrowns(JsonElement element, boolean allowSingularCrown) {
 		if (element == null || element.isJsonNull()) {
 			return false;
 		}
 
 		if (element.isJsonPrimitive()) {
-			return element.getAsString().equalsIgnoreCase("Crowns");
+			String text = element.getAsString();
+			return text.equalsIgnoreCase("Crowns") || (allowSingularCrown && text.equalsIgnoreCase("Crown"));
 		}
 
 		if (element.isJsonObject()) {
 			JsonObject object = element.getAsJsonObject();
 
-			if (object.has("text") && object.get("text").getAsString().equalsIgnoreCase("Crowns")) {
-				return true;
+			if (object.has("text")) {
+				String text = object.get("text").getAsString();
+				if (text.equalsIgnoreCase("Crowns") || (allowSingularCrown && text.equalsIgnoreCase("Crown"))) {
+					return true;
+				}
 			}
 
 			for (String key : object.keySet()) {
-				if (containsCrowns(object.get(key))) {
+				if (containsCrowns(object.get(key), allowSingularCrown)) {
 					return true;
 				}
 			}
@@ -118,7 +123,7 @@ public final class ItemSellPriceAnalyzer {
 
 		if (element.isJsonArray()) {
 			for (JsonElement child : element.getAsJsonArray()) {
-				if (containsCrowns(child)) {
+				if (containsCrowns(child, allowSingularCrown)) {
 					return true;
 				}
 			}
@@ -127,10 +132,21 @@ public final class ItemSellPriceAnalyzer {
 		return false;
 	}
 
+	private static boolean isExactlyOne(String numberText) {
+		String normalized = numberText.replace(",", "").trim();
+		return normalized.equals("1");
+	}
+
 	private static Optional<String> extractFromComponentTree(Component component) {
-		Matcher matcher = NUMERIC_TEXT.matcher(component.getString());
-		if (component.getString().contains("Crowns") && matcher.find()) {
-			return Optional.of(matcher.group());
+		String componentText = component.getString();
+		Matcher matcher = NUMERIC_TEXT.matcher(componentText);
+		if (matcher.find()) {
+			String amount = matcher.group();
+			boolean hasPlural = componentText.contains("Crowns");
+			boolean hasSingular = componentText.contains("Crown");
+			if (hasPlural || (hasSingular && isExactlyOne(amount))) {
+				return Optional.of(amount);
+			}
 		}
 
 		for (Component sibling : component.getSiblings()) {
