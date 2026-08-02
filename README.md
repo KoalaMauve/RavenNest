@@ -1,1 +1,55 @@
 # RavenNest
+
+RavenNest is an "helper" mod for the **Ravenguard** gamemode on Hypixel. 
+It adds information and visual overlays directly into the game's interface to make farming and sorting items easier.
+
+The mod is compatible with [ModMenu](https://modrinth.com/mod/modmenu), but it's not required.
+## Features
+
+- **Item rarity background**: displays a background color behind items based on their rarity, in the hotbar and/or the inventory (toggleable separately).
+- **Sell price overlay**: displays an item's sell price directly on its slot.
+
+Each feature can be enabled or disabled independently.
+
+## Configuration
+
+Configuration is done through an in-game command:
+
+```
+/rn config
+```
+
+or
+
+```
+/ravennest config
+```
+
+This command opens a configuration screen where you can enable/disable features and adjust their options (colors, display areas, etc.). If you have ModMenu, you can also access the configuration from the mods menu.
+
+## Project status
+
+RavenNest is a young mod, developed quickly and still being refined. The code quality isn't optimal everywhere yet, and the goal is to improve it over time. New features will be added progressively.
+
+If you run into a bug or weird behavior, feel free to open an issue on the GitHub repo.
+
+## Contributing
+
+Contributions are welcome, whether it's fixing bugs, improving existing code, or adding features.
+
+To contribute:
+
+1. Fork the repo.
+2. Create a branch for your change.
+3. Make your changes and test them in-game.
+4. Open a pull request explaining what you changed and why.
+
+If you have a feature idea or want to discuss a change before coding, open an issue to talk about it.
+
+## Disclaimer
+
+This mod is not affiliated with Mojang or Hypixel. It's an independent project.
+
+The mod is **entirely client-side**: it doesn't modify server behavior and doesn't provide any unfair competitive advantage, it only displays information already available to the player in a more readable way.
+
+The mod follows [Hypixel's Allowed Modifications guidelines](https://support.hypixel.net/hc/en-us/articles/6472550754962-Hypixel-Allowed-Modifications).
