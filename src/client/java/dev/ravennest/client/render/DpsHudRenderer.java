@@ -22,7 +22,7 @@ public final class DpsHudRenderer {
 	}
 
 	public static void render(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker) {
-		if (!FeatureRegistry.isEnabled(DamageTrackerFeature.INSTANCE)) return;
+		if (!FeatureRegistry.isActive(DamageTrackerFeature.INSTANCE)) return;
 
 		Minecraft client = Minecraft.getInstance();
 		double dps = DamageTrackerFeature.getCurrentDps();

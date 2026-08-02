@@ -18,9 +18,12 @@ public final class DebugEntryHelper {
 		);
 	}
 
+	public static void setEntityHitboxesEnabled(boolean enabled) {
+		set(DebugScreenEntries.ENTITY_HITBOXES, enabled);
+	}
+
 	public static void applyFromConfig() {
 		RavenNestConfig config = RavenNestConfig.HANDLER.instance();
-		set(DebugScreenEntries.ENTITY_HITBOXES, config.entityHitboxEnabled);
 		set(DebugScreenEntries.VISUALIZE_ENTITY_SUPPORTING_BLOCKS, config.entitySupportingBlockEnabled);
 	}
 }

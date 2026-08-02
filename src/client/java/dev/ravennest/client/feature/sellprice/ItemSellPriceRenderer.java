@@ -11,7 +11,7 @@ public final class ItemSellPriceRenderer {
 	}
 
 	public static void renderDecorations(GuiGraphicsExtractor guiGraphics, Font font, ItemStack stack, int x, int y, String fallbackText) {
-		if (stack.isEmpty() || !FeatureRegistry.isEnabled(ItemSellPriceFeature.INSTANCE)) {
+		if (stack.isEmpty() || !FeatureRegistry.isActive(ItemSellPriceFeature.INSTANCE)) {
 			guiGraphics.itemDecorations(font, stack, x, y, fallbackText);
 			return;
 		}

@@ -30,12 +30,12 @@ public final class ItemRarityFeature implements Feature {
 	}
 
 	public static boolean isHotbarEnabled() {
-		return FeatureRegistry.isEnabled(INSTANCE)
+		return FeatureRegistry.isActive(INSTANCE)
 			&& RavenNestConfig.HANDLER.instance().itemRarityHotbarEnabled;
 	}
 
 	public static boolean isInventoryEnabled() {
-		return FeatureRegistry.isEnabled(INSTANCE)
+		return FeatureRegistry.isActive(INSTANCE)
 			&& RavenNestConfig.HANDLER.instance().itemRarityInventoryEnabled;
 	}
 }

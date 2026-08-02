@@ -73,7 +73,11 @@ public final class DamageTrackerFeature implements Feature {
 	}
 
 	private static void onClientTick(Minecraft client) {
-		if (!FeatureRegistry.isEnabled(INSTANCE)) return;
+		if (!FeatureRegistry.isActive(INSTANCE)) {
+			seenEntityIds.clear();
+			damageBuffer.clear();
+			return;
+		}
 
 		Player player = client.player;
 		if (player == null || client.level == null) return;
