@@ -141,9 +141,21 @@ public final class RavenNestConfigScreen {
 					.controller(option -> ColorControllerBuilder.create(option).allowAlpha(false))
 					.build();
 
+				Option<Boolean> itemSellPriceDisableInShopsOption = Option.<Boolean>createBuilder()
+					.name(Component.translatable("ravennest.config.item_sell_price.disable_in_shops"))
+					.description(OptionDescription.of(Component.translatable("ravennest.config.item_sell_price.disable_in_shops.description")))
+					.binding(
+						false,
+						() -> RavenNestConfig.HANDLER.instance().itemSellPriceDisableInShops,
+						enabled -> RavenNestConfig.HANDLER.instance().itemSellPriceDisableInShops = enabled)
+					.available(itemSellPriceOption.pendingValue())
+					.controller(TickBoxControllerBuilder::create)
+					.build();
+
 				itemSellPriceOption.addEventListener((option, event) -> {
 					if (event == OptionEventListener.Event.STATE_CHANGE) {
 						itemSellPriceColorOption.setAvailable(option.pendingValue());
+						itemSellPriceDisableInShopsOption.setAvailable(option.pendingValue());
 					}
 				});
 
@@ -151,6 +163,7 @@ public final class RavenNestConfigScreen {
 					.name(Component.translatable("ravennest.config.group.item_sell_price"))
 					.option(itemSellPriceOption)
 					.option(itemSellPriceColorOption)
+					.option(itemSellPriceDisableInShopsOption)
 					.build());
 				continue;
 			}

@@ -9,7 +9,9 @@ import dev.ravennest.client.feature.dpm.DpsHudPosition;
 import dev.ravennest.client.feature.rarity.ItemRarity;
 import net.fabricmc.loader.api.FabricLoader;
 
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 public class RavenNestConfig {
@@ -52,6 +54,15 @@ public class RavenNestConfig {
 
 	@SerialEntry
 	public int itemSellPriceColor = 0xFFCE47;
+
+	@SerialEntry
+	public List<String> itemSellPriceContainerBlacklist = new ArrayList<>(List.of("Profiles"));
+
+	@SerialEntry
+	public boolean itemSellPriceDisableInShops = false;
+
+	@SerialEntry
+	public List<String> itemSellPriceShopContainerNames = new ArrayList<>(List.of("Blacksmith", "Armorer", "Alchemist"));
 
 	@SerialEntry
 	public boolean entityHitboxEnabled = false;

@@ -7,6 +7,8 @@
   "ravennest.config.no_features": "No features registered yet.",
   "ravennest.config.item_sell_price.color": "Overlay Color",
   "ravennest.config.item_sell_price.color.description": "Set the text color used by the item sell price overlay.",
+  "ravennest.config.item_sell_price.disable_in_shops": "Disable In Shop Containers",
+  "ravennest.config.item_sell_price.disable_in_shops.description": "When enabled, hide the sell price overlay in shop containers.",
   "ravennest.config.item_rarity.hotbar": "Hotbar Item Rarity Background",
   "ravennest.config.item_rarity.hotbar.description": "Show the item rarity background in the hotbar.",
   "ravennest.config.item_rarity.inventory": "Inventory and Screen Item Rarity Background",
