@@ -14,6 +14,8 @@ import dev.ravennest.client.feature.FeatureRegistry;
 import dev.ravennest.client.feature.rarity.ItemRarity;
 import dev.ravennest.client.feature.rarity.ItemRarityFeature;
 import dev.ravennest.client.feature.sellprice.ItemSellPriceFeature;
+import dev.ravennest.client.debug.DebugEntryHelper;
+import net.minecraft.client.gui.components.debug.DebugScreenEntries;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
@@ -164,6 +166,34 @@ public final class RavenNestConfigScreen {
 		if (hasGeneralFeatures) {
 			category.group(features.build());
 		}
+
+		category.group(OptionGroup.createBuilder()
+			.name(Component.translatable("ravennest.config.group.entity_hitbox"))
+			.option(Option.<Boolean>createBuilder()
+				.name(Component.translatable("ravennest.config.entity_hitbox.hitbox"))
+				.description(OptionDescription.of(Component.translatable("ravennest.config.entity_hitbox.hitbox.description")))
+				.binding(
+					false,
+					() -> RavenNestConfig.HANDLER.instance().entityHitboxEnabled,
+					enabled -> {
+						RavenNestConfig.HANDLER.instance().entityHitboxEnabled = enabled;
+						DebugEntryHelper.set(DebugScreenEntries.ENTITY_HITBOXES, enabled);
+					})
+				.controller(TickBoxControllerBuilder::create)
+				.build())
+			.option(Option.<Boolean>createBuilder()
+				.name(Component.translatable("ravennest.config.entity_hitbox.supporting_block"))
+				.description(OptionDescription.of(Component.translatable("ravennest.config.entity_hitbox.supporting_block.description")))
+				.binding(
+					false,
+					() -> RavenNestConfig.HANDLER.instance().entitySupportingBlockEnabled,
+					enabled -> {
+						RavenNestConfig.HANDLER.instance().entitySupportingBlockEnabled = enabled;
+						DebugEntryHelper.set(DebugScreenEntries.VISUALIZE_ENTITY_SUPPORTING_BLOCKS, enabled);
+					})
+				.controller(TickBoxControllerBuilder::create)
+				.build())
+			.build());
 
 		return YetAnotherConfigLib.createBuilder()
 			.title(Component.translatable("ravennest.config.title"))

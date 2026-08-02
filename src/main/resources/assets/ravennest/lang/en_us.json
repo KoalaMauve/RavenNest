@@ -21,5 +21,10 @@
   "ravennest.feature.item_rarity_background": "Item Rarity Background",
   "ravennest.feature.item_rarity_background.description": "Show rarity-colored backgrounds behind item.",
   "ravennest.feature.item_sell_price_overlay": "Inventory Sell Price Overlay",
-  "ravennest.feature.item_sell_price_overlay.description": "Show the item sell price on items.\nWorks on items in the inventory, menu, shop and container screens."
+  "ravennest.feature.item_sell_price_overlay.description": "Show the item sell price on items.\nWorks on items in the inventory, menu, shop and container screens.",
+  "ravennest.config.group.entity_hitbox": "Entity Hitbox",
+  "ravennest.config.entity_hitbox.hitbox": "Entity Hitboxes",
+  "ravennest.config.entity_hitbox.hitbox.description": "Show entity hitboxes, helps to visualize enemies and loots.\nThis feature also displays a §1blue arrow§f, nearly 2 blocks long, pointing in the entity's facing direction. It helps to visualize enemies behind corners.\n\n§c§lThis feature is built into Minecraft and can be accessed from the Debug Screen (F3+F6).§r",
+  "ravennest.config.entity_hitbox.supporting_block": "Entity Supporting Blocks",
+  "ravennest.config.entity_hitbox.supporting_block.description": "Show entity supporting blocks to help visualize entities, enemies, and loot.\n\n§c§lThis feature is built into Minecraft and can be accessed from the Debug Screen (F3+F6).§r"
 }

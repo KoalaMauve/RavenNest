@@ -51,4 +51,10 @@ public class RavenNestConfig {
 
 	@SerialEntry
 	public int itemSellPriceColor = 0xFFCE47;
+
+	@SerialEntry
+	public boolean entityHitboxEnabled = false;
+
+	@SerialEntry
+	public boolean entitySupportingBlockEnabled = false;
 }
