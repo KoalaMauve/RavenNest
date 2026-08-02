@@ -9,5 +9,12 @@
   "ravennest.config.item_rarity.hotbar.description": "Show the rarity background in the hotbar.",
   "ravennest.config.item_rarity.inventory": "Inventory and Screen Item Rarity Background",
   "ravennest.config.item_rarity.inventory.description": "Show the rarity background in inventory, menu, shop and container screens.",
+  "ravennest.config.item_rarity.color.description": "Set the background color for %s Rarity.",
+  "ravennest.config.item_rarity.color.common": "Common Rarity Background Color",
+  "ravennest.config.item_rarity.color.uncommon": "Uncommon Rarity BackgroundColor",
+  "ravennest.config.item_rarity.color.rare": "Rare Color Rarity Background",
+  "ravennest.config.item_rarity.color.epic": "Epic Color Rarity Background",
+  "ravennest.config.item_rarity.color.legendary": "Legendary Rarity Background Color",
+  "ravennest.config.item_rarity.color.mythic": "Mythic Color Rarity Background",
   "ravennest.feature.item_rarity_background": "Item Rarity Background"
 }

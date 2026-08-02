@@ -7,12 +7,18 @@ import dev.isxander.yacl3.api.OptionDescription;
 import dev.isxander.yacl3.api.OptionEventListener;
 import dev.isxander.yacl3.api.OptionGroup;
 import dev.isxander.yacl3.api.YetAnotherConfigLib;
+import dev.isxander.yacl3.api.controller.ColorControllerBuilder;
 import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
 import dev.ravennest.client.feature.Feature;
 import dev.ravennest.client.feature.FeatureRegistry;
+import dev.ravennest.client.feature.rarity.ItemRarity;
 import dev.ravennest.client.feature.rarity.ItemRarityFeature;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+
+import java.awt.Color;
+import java.util.ArrayList;
+import java.util.List;
 
 public final class RavenNestConfigScreen {
 	private RavenNestConfigScreen() {
@@ -64,19 +70,45 @@ public final class RavenNestConfigScreen {
 					.controller(TickBoxControllerBuilder::create)
 					.build();
 
+				List<Option<Color>> colorOptions = new ArrayList<>();
+
+				for (ItemRarity rarity : ItemRarity.values()) {
+					Option<Color> colorOption = Option.<Color>createBuilder()
+						.name(Component.translatable(rarity.getNameKey()))
+						.description(OptionDescription.of(Component.translatable("ravennest.config.item_rarity.color.description", Component.translatable(rarity.getNameKey()))))
+						.binding(
+							new Color(rarity.getDefaultRgb()),
+							() -> new Color(rarity.getRgb()),
+							color -> setRarityColor(rarity, color.getRGB() & 0xFFFFFF))
+						.available(itemRarityOption.pendingValue())
+						.controller(option -> ColorControllerBuilder.create(option).allowAlpha(false))
+						.build();
+
+					colorOptions.add(colorOption);
+				}
+
 				itemRarityOption.addEventListener((option, event) -> {
 					if (event == OptionEventListener.Event.STATE_CHANGE) {
 						hotbarOption.setAvailable(option.pendingValue());
 						inventoryOption.setAvailable(option.pendingValue());
+
+						for (Option<Color> colorOption : colorOptions) {
+							colorOption.setAvailable(option.pendingValue());
+						}
 					}
 				});
 
-				category.group(OptionGroup.createBuilder()
+				OptionGroup.Builder itemRarityGroup = OptionGroup.createBuilder()
 					.name(Component.translatable("ravennest.config.group.item_rarity"))
 					.option(itemRarityOption)
 					.option(hotbarOption)
-					.option(inventoryOption)
-					.build());
+					.option(inventoryOption);
+
+				for (Option<Color> colorOption : colorOptions) {
+					itemRarityGroup.option(colorOption);
+				}
+
+				category.group(itemRarityGroup.build());
 				continue;
 			}
 
@@ -102,5 +134,16 @@ public final class RavenNestConfigScreen {
 			.save(RavenNestConfig.HANDLER::save)
 			.build()
 			.generateScreen(parent);
+	}
+
+	private static void setRarityColor(ItemRarity rarity, int rgb) {
+		switch (rarity) {
+			case COMMON -> RavenNestConfig.HANDLER.instance().itemRarityCommonColor = rgb;
+			case UNCOMMON -> RavenNestConfig.HANDLER.instance().itemRarityUncommonColor = rgb;
+			case RARE -> RavenNestConfig.HANDLER.instance().itemRarityRareColor = rgb;
+			case EPIC -> RavenNestConfig.HANDLER.instance().itemRarityEpicColor = rgb;
+			case LEGENDARY -> RavenNestConfig.HANDLER.instance().itemRarityLegendaryColor = rgb;
+			case MYTHIC -> RavenNestConfig.HANDLER.instance().itemRarityMythicColor = rgb;
+		}
 	}
 }

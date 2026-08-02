@@ -5,6 +5,7 @@ import dev.isxander.yacl3.config.v2.api.ConfigClassHandler;
 import dev.isxander.yacl3.config.v2.api.SerialEntry;
 import dev.isxander.yacl3.config.v2.api.serializer.GsonConfigSerializerBuilder;
 import dev.ravennest.client.RavenNestClient;
+import dev.ravennest.client.feature.rarity.ItemRarity;
 import net.fabricmc.loader.api.FabricLoader;
 
 import java.util.LinkedHashMap;
@@ -29,4 +30,22 @@ public class RavenNestConfig {
 
 	@SerialEntry
 	public boolean itemRarityInventoryEnabled = true;
+
+	@SerialEntry
+	public int itemRarityCommonColor = ItemRarity.COMMON.getDefaultRgb();
+
+	@SerialEntry
+	public int itemRarityUncommonColor = ItemRarity.UNCOMMON.getDefaultRgb();
+
+	@SerialEntry
+	public int itemRarityRareColor = ItemRarity.RARE.getDefaultRgb();
+
+	@SerialEntry
+	public int itemRarityEpicColor = ItemRarity.EPIC.getDefaultRgb();
+
+	@SerialEntry
+	public int itemRarityLegendaryColor = ItemRarity.LEGENDARY.getDefaultRgb();
+
+	@SerialEntry
+	public int itemRarityMythicColor = ItemRarity.MYTHIC.getDefaultRgb();
 }

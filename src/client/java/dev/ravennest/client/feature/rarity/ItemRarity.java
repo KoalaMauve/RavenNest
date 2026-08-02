@@ -1,5 +1,7 @@
 package dev.ravennest.client.feature.rarity;
 
+import dev.ravennest.client.config.RavenNestConfig;
+
 import java.util.Optional;
 
 // Items rarities, colors matching the lore rarity background
@@ -11,18 +13,35 @@ public enum ItemRarity {
 	LEGENDARY(0xCA7225),
 	MYTHIC(0xC74EBD);
 
-	private final int rgb;
+	private final int defaultRgb;
 
-	ItemRarity(int rgb) {
-		this.rgb = rgb;
+	ItemRarity(int defaultRgb) {
+		this.defaultRgb = defaultRgb;
 	}
 
 	public int getRgb() {
-		return rgb;
+		RavenNestConfig config = RavenNestConfig.HANDLER.instance();
+
+		return switch (this) {
+			case COMMON -> config.itemRarityCommonColor;
+			case UNCOMMON -> config.itemRarityUncommonColor;
+			case RARE -> config.itemRarityRareColor;
+			case EPIC -> config.itemRarityEpicColor;
+			case LEGENDARY -> config.itemRarityLegendaryColor;
+			case MYTHIC -> config.itemRarityMythicColor;
+		};
+	}
+
+	public int getDefaultRgb() {
+		return defaultRgb;
 	}
 
 	public int getArgb(int alpha) {
-		return (alpha << 24) | rgb;
+		return (alpha << 24) | getRgb();
+	}
+
+	public String getNameKey() {
+		return "ravennest.config.item_rarity.color." + name().toLowerCase();
 	}
 
 	public static Optional<ItemRarity> byId(String id) {
