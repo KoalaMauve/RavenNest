@@ -8,6 +8,8 @@ The mod is compatible with [ModMenu](https://modrinth.com/mod/modmenu), but it's
 
 - **Item rarity background**: displays a background color behind items based on their rarity, in the hotbar and/or the inventory (toggleable separately).
 - **Sell price overlay**: displays an item's sell price directly on its slot.
+- **Entity Hitbox**: entity hitboxes & entities supporting blocks can now be enabled from `/rn config` menu, instead of opening the Debug Menu (F3 + F6).
+- **DPS Tracker** *(Experimental)*: tracks the damage you deal and displays your current DPS.
 
 Each feature can be enabled or disabled independently.
 
