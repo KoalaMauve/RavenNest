@@ -13,12 +13,20 @@ public class ConfigCommand {
 		dispatcher.register(
 			ClientCommands.literal("ravennest")
 				.then(ClientCommands.literal("config")
-					.executes(ctx -> {
-						Minecraft client = Minecraft.getInstance();
-						// add to queue to avoid insta close due to chat closing
-						client.execute(() -> client.gui.setScreen(RavenNestConfigScreen.create(client.gui.screen())));
-						return 1;
-					}))
+					.executes(ctx -> openConfigScreen()))
 		);
+		
+		dispatcher.register(
+			ClientCommands.literal("rn")
+				.then(ClientCommands.literal("config")
+					.executes(ctx -> openConfigScreen()))
+		);
+	}
+
+	private static int openConfigScreen() {
+		Minecraft client = Minecraft.getInstance();
+		// add to queue to avoid insta close due to chat closing
+		client.execute(() -> client.gui.setScreen(RavenNestConfigScreen.create(client.gui.screen())));
+		return 1;
 	}
 }
