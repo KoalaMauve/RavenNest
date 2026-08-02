@@ -3,7 +3,8 @@
 	"package": "dev.ravennest.client.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
-		"AbstractContainerScreenMixin"
+		"AbstractContainerScreenMixin",
+		"GuiMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
