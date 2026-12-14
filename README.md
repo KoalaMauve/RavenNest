@@ -35,6 +35,21 @@ RavenNest is a young mod, developed quickly and still being refined. The code qu
 
 If you run into a bug or weird behavior, feel free to open an issue on the GitHub repo.
 
+## Building
+
+The mod is built for Minecraft 26.2, 26.3 and 26.4 from a single codebase.
+
+```
+./gradlew build              # one jar per version, in build/libs/
+./gradlew :26.4:runClient    # start the game with a given version
+```
+
+- `src/`: code shared by all versions.
+- `versions/<version>/`: dependencies of a version, and the classes that only work on it.
+- `versions/before-26.4/`: classes shared by 26.2 and 26.3.
+
+Do not run `./gradlew runClient` without a version, it starts every version.
+
 ## Contributing
 
 Contributions are welcome, whether it's fixing bugs, improving existing code, or adding features.

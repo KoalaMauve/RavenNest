@@ -16,7 +16,6 @@ import dev.ravennest.client.feature.rarity.ItemRarityFeature;
 import dev.ravennest.client.feature.sellprice.ItemSellPriceFeature;
 import dev.ravennest.client.feature.trinketoutline.TrinketOutlineFeature;
 import dev.ravennest.client.debug.DebugEntryHelper;
-import net.minecraft.client.gui.components.debug.DebugScreenEntries;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
@@ -227,7 +226,7 @@ public final class RavenNestConfigScreen {
 					() -> RavenNestConfig.HANDLER.instance().entityHitboxEnabled,
 					enabled -> {
 						RavenNestConfig.HANDLER.instance().entityHitboxEnabled = enabled;
-						DebugEntryHelper.set(DebugScreenEntries.ENTITY_HITBOXES, enabled);
+						DebugEntryHelper.setEntityHitbox(enabled);
 					})
 				.controller(TickBoxControllerBuilder::create)
 				.build())
@@ -239,7 +238,7 @@ public final class RavenNestConfigScreen {
 					() -> RavenNestConfig.HANDLER.instance().entitySupportingBlockEnabled,
 					enabled -> {
 						RavenNestConfig.HANDLER.instance().entitySupportingBlockEnabled = enabled;
-						DebugEntryHelper.set(DebugScreenEntries.VISUALIZE_ENTITY_SUPPORTING_BLOCKS, enabled);
+						DebugEntryHelper.setSupportingBlock(enabled);
 					})
 				.controller(TickBoxControllerBuilder::create)
 				.build())

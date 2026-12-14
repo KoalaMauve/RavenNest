@@ -11,3 +11,9 @@ pluginManagement {
 
 // Should match your modid
 rootProject.name = 'ravennest'
+
+// One subproject per Minecraft version: versions/<version>/ only holds what differs between them.
+['26.2', '26.3', '26.4'].each { minecraft ->
+	include minecraft
+	project(":$minecraft").projectDir = file("versions/$minecraft")
+}

@@ -3,11 +3,10 @@
 	"package": "dev.ravennest.client.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
-		"AbstractContainerScreenMixin",
+		"SlotMixin",
 		"GuiMixin",
 		"ItemDisplayRendererMixin",
-		"ItemFeatureRendererMixin",
-		"PreparedFrameMixin"
+		"ItemFeatureRendererMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

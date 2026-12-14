@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(AbstractContainerScreen.class)
-public abstract class AbstractContainerScreenMixin {
+public abstract class SlotMixin {
 	@Inject(method = "extractSlot", at = @At("HEAD"))
 	private void ravennest$renderRarityBackground(GuiGraphicsExtractor guiGraphics, Slot slot, int mouseX, int mouseY, CallbackInfo ci) {
 		if (ItemRarityFeature.isInventoryEnabled()) {
