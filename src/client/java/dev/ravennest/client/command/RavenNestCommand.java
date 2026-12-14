@@ -17,6 +17,7 @@ public class RavenNestCommand {
 
 	private static LiteralArgumentBuilder<FabricClientCommandSource> rootCommand(String name) {
 		return ClientCommands.literal(name)
+			.executes(ctx -> openConfigScreen())
 			.then(ClientCommands.literal("config")
 				.executes(ctx -> openConfigScreen()));
 	}

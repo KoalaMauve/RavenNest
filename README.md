@@ -17,13 +17,13 @@ Each feature can be enabled or disabled independently.
 Configuration is done through an in-game command:
 
 ```
-/rn config
+/rn
 ```
 
 or
 
 ```
-/ravennest config
+/ravennest
 ```
 
 This command opens a configuration screen where you can enable/disable features and adjust their options (colors, display areas, etc.). If you have ModMenu, you can also access the configuration from the mods menu.
