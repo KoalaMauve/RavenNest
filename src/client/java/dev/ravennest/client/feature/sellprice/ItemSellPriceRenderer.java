@@ -2,6 +2,7 @@ package dev.ravennest.client.feature.sellprice;
 
 import dev.ravennest.client.config.RavenNestConfig;
 import dev.ravennest.client.feature.FeatureRegistry;
+import dev.ravennest.client.feature.rarity.ItemRarityAnalyzer;
 import dev.ravennest.client.render.SlotTextRenderer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -21,7 +22,10 @@ public final class ItemSellPriceRenderer {
 			return;
 		}
 
-		String price = ItemSellPriceAnalyzer.analyze(stack).orElse(null);
+		// only real items have a rarity, menu buttons (ex: sell button) also have a price in their lore
+		String price = ItemRarityAnalyzer.analyze(stack)
+			.flatMap(rarity -> ItemSellPriceAnalyzer.analyze(stack))
+			.orElse(null);
 		SlotTextRenderer.renderTopRight(guiGraphics, font, stack, x, y, fallbackText, price, ItemSellPriceFeature.getTextColor());
 	}
 
