@@ -9,6 +9,7 @@ The mod is compatible with [ModMenu](https://modrinth.com/mod/modmenu), but it's
 - **Item rarity background**: displays a background color behind items based on their rarity, in the hotbar and/or the inventory (toggleable separately).
 - **Sell price overlay**: displays an item's sell price directly on its slot.
 - **Trinket Outline**: outlines the trinkets on the ground (glowing effect, customisable color), never through walls.
+- **Mimic Outline**: outlines the bottle mimics (red by default, customisable color), never through walls. Chest mimics are not included.
 
 Each feature can be enabled or disabled independently.
 

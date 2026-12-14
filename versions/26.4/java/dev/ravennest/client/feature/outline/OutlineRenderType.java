@@ -1,4 +1,4 @@
-package dev.ravennest.client.feature.trinketoutline;
+package dev.ravennest.client.feature.outline;
 
 import java.nio.file.Path;
 
@@ -19,15 +19,15 @@ import net.minecraft.server.packs.resources.ResourceManager;
 
 final class OutlineRenderType {
 	private static final RenderPipeline PIPELINE = RenderPipeline.builder(RenderPipelines.OUTLINE_SNIPPET)
-		.withLocation(TrinketOutline.PIPELINE_ID)
-		.withFragmentShader(TrinketOutline.SHADER)
+		.withLocation(OccludedOutline.PIPELINE_ID)
+		.withFragmentShader(OccludedOutline.SHADER)
 		.withBindGroupLayout(BindGroupLayouts.SAMPLER1)
 		.withCull(false)
 		.build();
 
 	static {
 		// lets the shader read the depth of the world, which changes when the window is resized
-		Minecraft.getInstance().getTextureManager().registerProvider(TrinketOutline.WORLD_DEPTH_ID,
+		Minecraft.getInstance().getTextureManager().registerProvider(OccludedOutline.WORLD_DEPTH_ID,
 			new TextureProvider<TextureProvider.IntermediaryResources, TextureHandle>() {
 				@Override
 				public TextureProvider.IntermediaryResources prepareState(ResourceManager manager, Identifier id) {
@@ -75,7 +75,7 @@ final class OutlineRenderType {
 			"ravennest_occluded_outline",
 			RenderSetup.nonOitBuilder(PIPELINE)
 				.withTexture("Sampler0", texture)
-				.withTexture("Sampler1", TrinketOutline.WORLD_DEPTH_ID)
+				.withTexture("Sampler1", OccludedOutline.WORLD_DEPTH_ID)
 				.setOutline(RenderSetup.OutlineProperty.IS_OUTLINE)
 				.createRenderSetup());
 	}

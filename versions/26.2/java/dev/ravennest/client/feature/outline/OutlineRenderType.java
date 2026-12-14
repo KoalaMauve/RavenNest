@@ -1,4 +1,4 @@
-package dev.ravennest.client.feature.trinketoutline;
+package dev.ravennest.client.feature.outline;
 
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -16,15 +16,15 @@ import net.minecraft.resources.Identifier;
 
 final class OutlineRenderType {
 	private static final RenderPipeline PIPELINE = RenderPipeline.builder(RenderPipelines.OUTLINE_SNIPPET)
-		.withLocation(TrinketOutline.PIPELINE_ID)
-		.withFragmentShader(TrinketOutline.SHADER)
+		.withLocation(OccludedOutline.PIPELINE_ID)
+		.withFragmentShader(OccludedOutline.SHADER)
 		.withBindGroupLayout(BindGroupLayouts.SAMPLER1)
 		.withCull(false)
 		.build();
 
 	static {
 		// lets the shader read the depth of the world, which changes when the window is resized
-		Minecraft.getInstance().getTextureManager().register(TrinketOutline.WORLD_DEPTH_ID, new AbstractTexture() {
+		Minecraft.getInstance().getTextureManager().register(OccludedOutline.WORLD_DEPTH_ID, new AbstractTexture() {
 			@Override
 			public GpuTextureView getTextureView() {
 				return Minecraft.getInstance().gameRenderer.mainRenderTarget().getDepthTextureView();
@@ -45,7 +45,7 @@ final class OutlineRenderType {
 			"ravennest_occluded_outline",
 			RenderSetup.builder(PIPELINE)
 				.withTexture("Sampler0", texture)
-				.withTexture("Sampler1", TrinketOutline.WORLD_DEPTH_ID)
+				.withTexture("Sampler1", OccludedOutline.WORLD_DEPTH_ID)
 				.setOutputTarget(OutputTarget.OUTLINE_TARGET)
 				.setOutline(RenderSetup.OutlineProperty.IS_OUTLINE)
 				.createRenderSetup());

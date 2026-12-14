@@ -1,10 +1,12 @@
-package dev.ravennest.client.feature.trinketoutline;
+package dev.ravennest.client.feature.outline;
 
 import java.util.function.Function;
 
 import dev.ravennest.client.RavenNestClient;
 import dev.ravennest.client.config.RavenNestConfig;
 import dev.ravennest.client.feature.FeatureRegistry;
+import dev.ravennest.client.feature.mimicoutline.MimicOutlineFeature;
+import dev.ravennest.client.feature.trinketoutline.TrinketOutlineFeature;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
@@ -16,9 +18,11 @@ import net.minecraft.world.item.ItemStack;
  * so that nothing hidden behind blocks gets outlined. Vanilla glowing entities are not affected.
  * OutlineRenderType has one implementation per Minecraft version, in versions/&lt;version&gt;/java.
  */
-public final class TrinketOutline {
+public final class OccludedOutline {
 	private static final String NAMESPACE = "hypixel_ravengard";
 	private static final String TRINKET_PATH = "item/gameplay/trinkets/";
+	// chest mimics (mini_mimic, normal_mimic, silver_mimic) do not match
+	private static final String BOTTLE_MIMIC_PATH = "entity/bottle_mimic_";
 
 	// the outline shader ignores the vertex alpha, so it can tag our submits; vanilla uses 0xFF
 	private static final int MARKER_ALPHA = 0xFE;
@@ -30,18 +34,23 @@ public final class TrinketOutline {
 
 	private static final Function<Identifier, RenderType> RENDER_TYPE = Util.memoize(OutlineRenderType::create);
 
-	private TrinketOutline() {
+	private OccludedOutline() {
 	}
 
 	/** The outline color to give to an item display showing this stack, or 0 for no outline. */
 	public static int colorFor(ItemStack stack) {
-		if (!FeatureRegistry.isEnabled(TrinketOutlineFeature.INSTANCE) || !isTrinket(stack)) {
-			return 0;
+		RavenNestConfig config = RavenNestConfig.HANDLER.instance();
+		if (FeatureRegistry.isEnabled(TrinketOutlineFeature.INSTANCE) && isTrinket(stack)) {
+			return marked(config.trinketOutlineColor);
 		}
-		return MARKER_ALPHA << 24 | RavenNestConfig.HANDLER.instance().trinketOutlineColor & 0xFFFFFF;
+		// every piece of a mimic gets the same color, so they merge into a single silhouette
+		if (FeatureRegistry.isEnabled(MimicOutlineFeature.INSTANCE) && isBottleMimic(stack)) {
+			return marked(config.mimicOutlineColor);
+		}
+		return 0;
 	}
 
-	public static boolean isTrinketColor(int outlineColor) {
+	public static boolean isOccludedColor(int outlineColor) {
 		return outlineColor >>> 24 == MARKER_ALPHA;
 	}
 
@@ -50,9 +59,21 @@ public final class TrinketOutline {
 	}
 
 	public static boolean isTrinket(ItemStack stack) {
+		return hasModel(stack, TRINKET_PATH);
+	}
+
+	public static boolean isBottleMimic(ItemStack stack) {
+		return hasModel(stack, BOTTLE_MIMIC_PATH);
+	}
+
+	private static boolean hasModel(ItemStack stack, String pathPrefix) {
 		Identifier model = stack.get(DataComponents.ITEM_MODEL);
 		return model != null
 			&& model.getNamespace().equals(NAMESPACE)
-			&& model.getPath().startsWith(TRINKET_PATH);
+			&& model.getPath().startsWith(pathPrefix);
+	}
+
+	private static int marked(int rgb) {
+		return MARKER_ALPHA << 24 | rgb & 0xFFFFFF;
 	}
 }

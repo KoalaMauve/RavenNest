@@ -12,6 +12,7 @@ import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
 import dev.ravennest.client.feature.Feature;
 import dev.ravennest.client.feature.FeatureRegistry;
 import dev.ravennest.client.feature.crafting.CraftingHighlightFeature;
+import dev.ravennest.client.feature.mimicoutline.MimicOutlineFeature;
 import dev.ravennest.client.feature.rarity.ItemRarity;
 import dev.ravennest.client.feature.rarity.ItemRarityFeature;
 import dev.ravennest.client.feature.sellprice.ItemSellPriceFeature;
@@ -22,6 +23,8 @@ import net.minecraft.network.chat.Component;
 import java.awt.Color;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.IntConsumer;
+import java.util.function.IntSupplier;
 
 public final class RavenNestConfigScreen {
 	private RavenNestConfigScreen() {
@@ -139,38 +142,18 @@ public final class RavenNestConfigScreen {
 			}
 
 			if (feature == TrinketOutlineFeature.INSTANCE) {
-				Option<Boolean> trinketOutlineOption = Option.<Boolean>createBuilder()
-					.name(Component.translatable(feature.getNameKey()))
-					.description(OptionDescription.of(Component.translatable(feature.getDescriptionKey())))
-					.binding(
-						feature.isEnabledByDefault(),
-						() -> FeatureRegistry.isEnabled(feature),
-						enabled -> FeatureRegistry.setEnabled(feature, enabled))
-					.controller(TickBoxControllerBuilder::create)
-					.build();
+				category.group(outlineGroup(feature, "trinket_outline",
+					RavenNestConfig.DEFAULT_TRINKET_OUTLINE_COLOR,
+					() -> RavenNestConfig.HANDLER.instance().trinketOutlineColor,
+					rgb -> RavenNestConfig.HANDLER.instance().trinketOutlineColor = rgb));
+				continue;
+			}
 
-				Option<Color> trinketOutlineColorOption = Option.<Color>createBuilder()
-					.name(Component.translatable("ravennest.config.trinket_outline.color"))
-					.description(OptionDescription.of(Component.translatable("ravennest.config.trinket_outline.color.description")))
-					.binding(
-						new Color(RavenNestConfig.DEFAULT_TRINKET_OUTLINE_COLOR),
-						() -> new Color(RavenNestConfig.HANDLER.instance().trinketOutlineColor),
-						color -> RavenNestConfig.HANDLER.instance().trinketOutlineColor = color.getRGB() & 0xFFFFFF)
-					.available(trinketOutlineOption.pendingValue())
-					.controller(option -> ColorControllerBuilder.create(option).allowAlpha(false))
-					.build();
-
-				trinketOutlineOption.addEventListener((option, event) -> {
-					if (event == OptionEventListener.Event.STATE_CHANGE) {
-						trinketOutlineColorOption.setAvailable(option.pendingValue());
-					}
-				});
-
-				category.group(OptionGroup.createBuilder()
-					.name(Component.translatable("ravennest.config.group.trinket_outline"))
-					.option(trinketOutlineOption)
-					.option(trinketOutlineColorOption)
-					.build());
+			if (feature == MimicOutlineFeature.INSTANCE) {
+				category.group(outlineGroup(feature, "mimic_outline",
+					RavenNestConfig.DEFAULT_MIMIC_OUTLINE_COLOR,
+					() -> RavenNestConfig.HANDLER.instance().mimicOutlineColor,
+					rgb -> RavenNestConfig.HANDLER.instance().mimicOutlineColor = rgb));
 				continue;
 			}
 
@@ -232,6 +215,43 @@ public final class RavenNestConfigScreen {
 			.save(RavenNestConfig.HANDLER::save)
 			.build()
 			.generateScreen(parent);
+	}
+
+	// the toggle of an outline feature and its color
+	private static OptionGroup outlineGroup(Feature feature, String key, int defaultColor,
+		IntSupplier color, IntConsumer setColor) {
+		Option<Boolean> outlineOption = Option.<Boolean>createBuilder()
+			.name(Component.translatable(feature.getNameKey()))
+			.description(OptionDescription.of(Component.translatable(feature.getDescriptionKey())))
+			.binding(
+				feature.isEnabledByDefault(),
+				() -> FeatureRegistry.isEnabled(feature),
+				enabled -> FeatureRegistry.setEnabled(feature, enabled))
+			.controller(TickBoxControllerBuilder::create)
+			.build();
+
+		Option<Color> colorOption = Option.<Color>createBuilder()
+			.name(Component.translatable("ravennest.config." + key + ".color"))
+			.description(OptionDescription.of(Component.translatable("ravennest.config." + key + ".color.description")))
+			.binding(
+				new Color(defaultColor),
+				() -> new Color(color.getAsInt()),
+				value -> setColor.accept(value.getRGB() & 0xFFFFFF))
+			.available(outlineOption.pendingValue())
+			.controller(option -> ColorControllerBuilder.create(option).allowAlpha(false))
+			.build();
+
+		outlineOption.addEventListener((option, event) -> {
+			if (event == OptionEventListener.Event.STATE_CHANGE) {
+				colorOption.setAvailable(option.pendingValue());
+			}
+		});
+
+		return OptionGroup.createBuilder()
+			.name(Component.translatable("ravennest.config.group." + key))
+			.option(outlineOption)
+			.option(colorOption)
+			.build();
 	}
 
 	private static void setRarityColor(ItemRarity rarity, int rgb) {

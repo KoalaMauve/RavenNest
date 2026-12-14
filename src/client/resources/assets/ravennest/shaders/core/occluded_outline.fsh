@@ -16,7 +16,7 @@ layout(location = 0) out vec4 fragColor;
 void main() {
     vec4 color = texture(Sampler0, texCoord0);
 
-    // depth is reversed (bigger is closer), the bias keeps a trinket from hiding its own outline
+    // depth is reversed (bigger is closer), the bias keeps a model from hiding its own outline
     float depth = gl_FragCoord.z * 1.001 + 2.0 * fwidth(gl_FragCoord.z);
     if (color.a == 0.0 || depth < texelFetch(Sampler1, ivec2(gl_FragCoord.xy), 0).r) {
         discard;
