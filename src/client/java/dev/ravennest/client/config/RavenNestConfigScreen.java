@@ -15,6 +15,7 @@ import dev.ravennest.client.feature.chestoutline.ChestOutlineFeature;
 import dev.ravennest.client.feature.crafting.CraftingHighlightFeature;
 import dev.ravennest.client.feature.lootbagoutline.LootbagOutlineFeature;
 import dev.ravennest.client.feature.mimicoutline.MimicOutlineFeature;
+import dev.ravennest.client.feature.minigoldmimicoutline.MiniGoldMimicOutlineFeature;
 import dev.ravennest.client.feature.rarity.ItemRarity;
 import dev.ravennest.client.feature.rarity.ItemRarityFeature;
 import dev.ravennest.client.feature.sellprice.ItemSellPriceFeature;
@@ -161,6 +162,14 @@ public final class RavenNestConfigScreen {
 					RavenNestConfig.DEFAULT_MIMIC_OUTLINE_COLOR,
 					() -> RavenNestConfig.HANDLER.instance().mimicOutlineColor,
 					rgb -> RavenNestConfig.HANDLER.instance().mimicOutlineColor = rgb));
+				continue;
+			}
+
+			if (feature == MiniGoldMimicOutlineFeature.INSTANCE) {
+				outlines.group(outlineGroup(feature, "mini_gold_mimic_outline",
+					RavenNestConfig.DEFAULT_MINI_GOLD_MIMIC_OUTLINE_COLOR,
+					() -> RavenNestConfig.HANDLER.instance().miniGoldMimicOutlineColor,
+					rgb -> RavenNestConfig.HANDLER.instance().miniGoldMimicOutlineColor = rgb));
 				continue;
 			}
 
