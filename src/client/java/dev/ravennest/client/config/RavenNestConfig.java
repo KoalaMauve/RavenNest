@@ -67,10 +67,4 @@ public class RavenNestConfig {
 
 	@SerialEntry
 	public int trinketOutlineColor = DEFAULT_TRINKET_OUTLINE_COLOR;
-
-	@SerialEntry
-	public boolean entityHitboxEnabled = false;
-
-	@SerialEntry
-	public boolean entitySupportingBlockEnabled = false;
 }
