@@ -1,7 +1,6 @@
 package dev.ravennest.client.feature;
 
 import dev.ravennest.client.config.RavenNestConfig;
-import dev.ravennest.client.utils.RavengardUtils;
 
 import java.util.Collection;
 import java.util.LinkedHashMap;
@@ -25,10 +24,6 @@ public final class FeatureRegistry {
 	public static boolean isEnabled(Feature feature) {
 		return RavenNestConfig.HANDLER.instance().featureStates
 			.getOrDefault(feature.getId(), feature.isEnabledByDefault());
-	}
-
-	public static boolean isActive(Feature feature) {
-		return isEnabled(feature) && RavengardUtils.isInRavengard();
 	}
 
 	public static void setEnabled(Feature feature, boolean enabled) {

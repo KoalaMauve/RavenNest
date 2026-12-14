@@ -5,7 +5,6 @@ import dev.isxander.yacl3.config.v2.api.ConfigClassHandler;
 import dev.isxander.yacl3.config.v2.api.SerialEntry;
 import dev.isxander.yacl3.config.v2.api.serializer.GsonConfigSerializerBuilder;
 import dev.ravennest.client.RavenNestClient;
-import dev.ravennest.client.feature.dpm.DpsHudPosition;
 import dev.ravennest.client.feature.rarity.ItemRarity;
 import net.fabricmc.loader.api.FabricLoader;
 
@@ -24,6 +23,8 @@ public class RavenNestConfig {
 				.setJson5(true)
 				.build())
 			.build();
+
+	public static final int DEFAULT_TRINKET_OUTLINE_COLOR = 0x40E0FF;
 
 	@SerialEntry
 	public Map<String, Boolean> featureStates = new LinkedHashMap<>();
@@ -65,20 +66,11 @@ public class RavenNestConfig {
 	public List<String> itemSellPriceShopContainerNames = new ArrayList<>(List.of("Blacksmith", "Armorer", "Alchemist"));
 
 	@SerialEntry
+	public int trinketOutlineColor = DEFAULT_TRINKET_OUTLINE_COLOR;
+
+	@SerialEntry
 	public boolean entityHitboxEnabled = false;
 
 	@SerialEntry
 	public boolean entitySupportingBlockEnabled = false;
-
-	@SerialEntry
-	public double dpsScanRadius = 4.0;
-
-	@SerialEntry
-	public double dpsMaxAngleDegrees = 90.0;
-
-	@SerialEntry
-	public double dpsWindowSeconds = 5.0;
-
-	@SerialEntry
-	public DpsHudPosition dpsHudPosition = DpsHudPosition.UPPER_LEFT;
 }
