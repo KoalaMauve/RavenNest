@@ -1,5 +1,6 @@
 package dev.ravennest.client.feature.rarity;
 
+import dev.ravennest.client.render.GuiQuads;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
@@ -22,6 +23,6 @@ public final class ItemRarityBackgroundRenderer {
 		}
 
 		ItemRarityAnalyzer.analyze(stack).ifPresent(rarity ->
-			guiGraphics.fill(x, y, x + SLOT_SIZE, y + SLOT_SIZE, rarity.getArgb(BACKGROUND_ALPHA)));
+			GuiQuads.fill(guiGraphics, x, y, SLOT_SIZE, SLOT_SIZE, rarity.getArgb(BACKGROUND_ALPHA)));
 	}
 }
