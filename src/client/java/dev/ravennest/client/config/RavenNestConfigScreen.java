@@ -35,15 +35,18 @@ public final class RavenNestConfigScreen {
 	}
 
 	public static Screen create(Screen parent) {
-		ConfigCategory.Builder category = ConfigCategory.createBuilder()
+		ConfigCategory.Builder general = ConfigCategory.createBuilder()
 			.name(Component.translatable("ravennest.config.category.general"));
+
+		ConfigCategory.Builder outlines = ConfigCategory.createBuilder()
+			.name(Component.translatable("ravennest.config.category.outlines"));
 
 		OptionGroup.Builder features = OptionGroup.createBuilder()
 			.name(Component.translatable("ravennest.config.group.features"));
 		boolean hasGeneralFeatures = false;
 
 		if (FeatureRegistry.getAll().isEmpty()) {
-			category.option(LabelOption.create(Component.translatable("ravennest.config.no_features")));
+			general.option(LabelOption.create(Component.translatable("ravennest.config.no_features")));
 		}
 
 		for (Feature feature : FeatureRegistry.getAll()) {
@@ -92,7 +95,7 @@ public final class RavenNestConfigScreen {
 					itemRarityGroup.option(colorOption);
 				}
 
-				category.group(itemRarityGroup.build());
+				general.group(itemRarityGroup.build());
 				continue;
 			}
 
@@ -136,7 +139,7 @@ public final class RavenNestConfigScreen {
 					}
 				});
 
-				category.group(OptionGroup.createBuilder()
+				general.group(OptionGroup.createBuilder()
 					.name(Component.translatable("ravennest.config.group.item_sell_price"))
 					.option(itemSellPriceOption)
 					.option(itemSellPriceColorOption)
@@ -146,7 +149,7 @@ public final class RavenNestConfigScreen {
 			}
 
 			if (feature == TrinketOutlineFeature.INSTANCE) {
-				category.group(outlineGroup(feature, "trinket_outline",
+				outlines.group(outlineGroup(feature, "trinket_outline",
 					RavenNestConfig.DEFAULT_TRINKET_OUTLINE_COLOR,
 					() -> RavenNestConfig.HANDLER.instance().trinketOutlineColor,
 					rgb -> RavenNestConfig.HANDLER.instance().trinketOutlineColor = rgb));
@@ -154,7 +157,7 @@ public final class RavenNestConfigScreen {
 			}
 
 			if (feature == MimicOutlineFeature.INSTANCE) {
-				category.group(outlineGroup(feature, "mimic_outline",
+				outlines.group(outlineGroup(feature, "mimic_outline",
 					RavenNestConfig.DEFAULT_MIMIC_OUTLINE_COLOR,
 					() -> RavenNestConfig.HANDLER.instance().mimicOutlineColor,
 					rgb -> RavenNestConfig.HANDLER.instance().mimicOutlineColor = rgb));
@@ -166,7 +169,7 @@ public final class RavenNestConfigScreen {
 					() -> RavenNestConfig.HANDLER.instance().chestOutlineOpened,
 					enabled -> RavenNestConfig.HANDLER.instance().chestOutlineOpened = enabled);
 
-				category.group(outlineGroup(feature, "chest_outline",
+				outlines.group(outlineGroup(feature, "chest_outline",
 					RavenNestConfig.DEFAULT_CHEST_OUTLINE_COLOR,
 					() -> RavenNestConfig.HANDLER.instance().chestOutlineColor,
 					rgb -> RavenNestConfig.HANDLER.instance().chestOutlineColor = rgb,
@@ -179,7 +182,7 @@ public final class RavenNestConfigScreen {
 					() -> RavenNestConfig.HANDLER.instance().lootbagOutlineOpened,
 					enabled -> RavenNestConfig.HANDLER.instance().lootbagOutlineOpened = enabled);
 
-				category.group(outlineGroup(feature, "lootbag_outline",
+				outlines.group(outlineGroup(feature, "lootbag_outline",
 					RavenNestConfig.DEFAULT_LOOTBAG_OUTLINE_COLOR,
 					() -> RavenNestConfig.HANDLER.instance().lootbagOutlineColor,
 					rgb -> RavenNestConfig.HANDLER.instance().lootbagOutlineColor = rgb,
@@ -215,7 +218,7 @@ public final class RavenNestConfigScreen {
 					}
 				});
 
-				category.group(OptionGroup.createBuilder()
+				general.group(OptionGroup.createBuilder()
 					.name(Component.translatable("ravennest.config.group.crafting_highlight"))
 					.option(craftingOption)
 					.option(notCraftableColorOption)
@@ -236,12 +239,13 @@ public final class RavenNestConfigScreen {
 		}
 
 		if (hasGeneralFeatures) {
-			category.group(features.build());
+			general.group(features.build());
 		}
 
 		return YetAnotherConfigLib.createBuilder()
 			.title(Component.translatable("ravennest.config.title"))
-			.category(category.build())
+			.category(general.build())
+			.category(outlines.build())
 			.save(RavenNestConfig.HANDLER::save)
 			.build()
 			.generateScreen(parent);
