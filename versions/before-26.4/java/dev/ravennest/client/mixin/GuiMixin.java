@@ -25,7 +25,7 @@ public abstract class GuiMixin {
 		int seed,
 		CallbackInfo ci
 	) {
-		if (!ItemRarityFeature.isHotbarEnabled()) {
+		if (!ItemRarityFeature.isEnabled()) {
 			return;
 		}
 

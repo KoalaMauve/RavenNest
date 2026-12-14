@@ -50,28 +50,6 @@ public final class RavenNestConfigScreen {
 					.controller(TickBoxControllerBuilder::create)
 					.build();
 
-				Option<Boolean> hotbarOption = Option.<Boolean>createBuilder()
-					.name(Component.translatable("ravennest.config.item_rarity.hotbar"))
-					.description(OptionDescription.of(Component.translatable("ravennest.config.item_rarity.hotbar.description")))
-					.binding(
-						true,
-						() -> RavenNestConfig.HANDLER.instance().itemRarityHotbarEnabled,
-						enabled -> RavenNestConfig.HANDLER.instance().itemRarityHotbarEnabled = enabled)
-					.available(itemRarityOption.pendingValue())
-					.controller(TickBoxControllerBuilder::create)
-					.build();
-
-				Option<Boolean> inventoryOption = Option.<Boolean>createBuilder()
-					.name(Component.translatable("ravennest.config.item_rarity.inventory"))
-					.description(OptionDescription.of(Component.translatable("ravennest.config.item_rarity.inventory.description")))
-					.binding(
-						true,
-						() -> RavenNestConfig.HANDLER.instance().itemRarityInventoryEnabled,
-						enabled -> RavenNestConfig.HANDLER.instance().itemRarityInventoryEnabled = enabled)
-					.available(itemRarityOption.pendingValue())
-					.controller(TickBoxControllerBuilder::create)
-					.build();
-
 				List<Option<Color>> colorOptions = new ArrayList<>();
 
 				for (ItemRarity rarity : ItemRarity.values()) {
@@ -91,8 +69,6 @@ public final class RavenNestConfigScreen {
 
 				itemRarityOption.addEventListener((option, event) -> {
 					if (event == OptionEventListener.Event.STATE_CHANGE) {
-						hotbarOption.setAvailable(option.pendingValue());
-						inventoryOption.setAvailable(option.pendingValue());
 
 						for (Option<Color> colorOption : colorOptions) {
 							colorOption.setAvailable(option.pendingValue());
@@ -102,9 +78,7 @@ public final class RavenNestConfigScreen {
 
 				OptionGroup.Builder itemRarityGroup = OptionGroup.createBuilder()
 					.name(Component.translatable("ravennest.config.group.item_rarity"))
-					.option(itemRarityOption)
-					.option(hotbarOption)
-					.option(inventoryOption);
+					.option(itemRarityOption);
 
 				for (Option<Color> colorOption : colorOptions) {
 					itemRarityGroup.option(colorOption);

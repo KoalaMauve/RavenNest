@@ -34,7 +34,7 @@ public abstract class SlotMixin {
 		)
 	)
 	private void ravennest$renderRarityBackground(GuiGraphicsExtractor guiGraphics, CallbackInfo ci) {
-		if (ItemRarityFeature.isInventoryEnabled()) {
+		if (ItemRarityFeature.isEnabled()) {
 			SlotWidget widget = (SlotWidget) (Object) this;
 			ItemRarityBackgroundRenderer.render(guiGraphics, widget.getX() + 1, widget.getY() + 1, this.slot.getItem());
 		}

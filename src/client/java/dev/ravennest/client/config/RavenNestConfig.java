@@ -30,12 +30,6 @@ public class RavenNestConfig {
 	public Map<String, Boolean> featureStates = new LinkedHashMap<>();
 
 	@SerialEntry
-	public boolean itemRarityHotbarEnabled = true;
-
-	@SerialEntry
-	public boolean itemRarityInventoryEnabled = true;
-
-	@SerialEntry
 	public int itemRarityCommonColor = ItemRarity.COMMON.getDefaultRgb();
 
 	@SerialEntry
