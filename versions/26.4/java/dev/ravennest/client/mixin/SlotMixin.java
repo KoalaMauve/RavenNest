@@ -1,9 +1,9 @@
 package dev.ravennest.client.mixin;
 
-import dev.ravennest.client.feature.crafting.CraftingBackgroundRenderer;
 import dev.ravennest.client.feature.rarity.ItemRarityBackgroundRenderer;
 import dev.ravennest.client.feature.rarity.ItemRarityFeature;
 import dev.ravennest.client.feature.sellprice.ItemSellPriceRenderer;
+import dev.ravennest.client.render.SlotHighlightRenderer;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.inventory.SlotWidget;
@@ -38,7 +38,7 @@ public abstract class SlotMixin {
 		SlotWidget widget = (SlotWidget) (Object) this;
 		int x = widget.getX() + 1;
 		int y = widget.getY() + 1;
-		if (!CraftingBackgroundRenderer.render(guiGraphics, x, y, this.slot) && ItemRarityFeature.isEnabled()) {
+		if (!SlotHighlightRenderer.render(guiGraphics, x, y, this.slot) && ItemRarityFeature.isEnabled()) {
 			ItemRarityBackgroundRenderer.render(guiGraphics, x, y, this.slot.getItem());
 		}
 	}
@@ -53,7 +53,7 @@ public abstract class SlotMixin {
 		)
 	)
 	private ItemStack ravennest$getDisplayStack(Slot slot) {
-		return CraftingBackgroundRenderer.getDisplayStack(slot);
+		return SlotHighlightRenderer.getDisplayStack(slot);
 	}
 
 	// redirect vanilla itemDecorations (stack numbers) to control & replace it by a custom text renderer

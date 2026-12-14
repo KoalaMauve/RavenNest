@@ -20,6 +20,7 @@ import dev.ravennest.client.feature.rarity.ItemRarity;
 import dev.ravennest.client.feature.rarity.ItemRarityFeature;
 import dev.ravennest.client.feature.sellprice.ItemSellPriceFeature;
 import dev.ravennest.client.feature.trinketoutline.TrinketOutlineFeature;
+import dev.ravennest.client.feature.trinketsell.TrinketSellHighlightFeature;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
@@ -150,7 +151,7 @@ public final class RavenNestConfigScreen {
 			}
 
 			if (feature == TrinketOutlineFeature.INSTANCE) {
-				outlines.group(outlineGroup(feature, "trinket_outline",
+				outlines.group(colorGroup(feature, "trinket_outline",
 					RavenNestConfig.DEFAULT_TRINKET_OUTLINE_COLOR,
 					() -> RavenNestConfig.HANDLER.instance().trinketOutlineColor,
 					rgb -> RavenNestConfig.HANDLER.instance().trinketOutlineColor = rgb));
@@ -158,7 +159,7 @@ public final class RavenNestConfigScreen {
 			}
 
 			if (feature == MimicOutlineFeature.INSTANCE) {
-				outlines.group(outlineGroup(feature, "mimic_outline",
+				outlines.group(colorGroup(feature, "mimic_outline",
 					RavenNestConfig.DEFAULT_MIMIC_OUTLINE_COLOR,
 					() -> RavenNestConfig.HANDLER.instance().mimicOutlineColor,
 					rgb -> RavenNestConfig.HANDLER.instance().mimicOutlineColor = rgb));
@@ -166,7 +167,7 @@ public final class RavenNestConfigScreen {
 			}
 
 			if (feature == MiniGoldMimicOutlineFeature.INSTANCE) {
-				outlines.group(outlineGroup(feature, "mini_gold_mimic_outline",
+				outlines.group(colorGroup(feature, "mini_gold_mimic_outline",
 					RavenNestConfig.DEFAULT_MINI_GOLD_MIMIC_OUTLINE_COLOR,
 					() -> RavenNestConfig.HANDLER.instance().miniGoldMimicOutlineColor,
 					rgb -> RavenNestConfig.HANDLER.instance().miniGoldMimicOutlineColor = rgb));
@@ -178,7 +179,7 @@ public final class RavenNestConfigScreen {
 					() -> RavenNestConfig.HANDLER.instance().chestOutlineOpened,
 					enabled -> RavenNestConfig.HANDLER.instance().chestOutlineOpened = enabled);
 
-				outlines.group(outlineGroup(feature, "chest_outline",
+				outlines.group(colorGroup(feature, "chest_outline",
 					RavenNestConfig.DEFAULT_CHEST_OUTLINE_COLOR,
 					() -> RavenNestConfig.HANDLER.instance().chestOutlineColor,
 					rgb -> RavenNestConfig.HANDLER.instance().chestOutlineColor = rgb,
@@ -191,7 +192,7 @@ public final class RavenNestConfigScreen {
 					() -> RavenNestConfig.HANDLER.instance().lootbagOutlineOpened,
 					enabled -> RavenNestConfig.HANDLER.instance().lootbagOutlineOpened = enabled);
 
-				outlines.group(outlineGroup(feature, "lootbag_outline",
+				outlines.group(colorGroup(feature, "lootbag_outline",
 					RavenNestConfig.DEFAULT_LOOTBAG_OUTLINE_COLOR,
 					() -> RavenNestConfig.HANDLER.instance().lootbagOutlineColor,
 					rgb -> RavenNestConfig.HANDLER.instance().lootbagOutlineColor = rgb,
@@ -235,6 +236,14 @@ public final class RavenNestConfigScreen {
 				continue;
 			}
 
+			if (feature == TrinketSellHighlightFeature.INSTANCE) {
+				general.group(colorGroup(feature, "trinket_sell_highlight",
+					RavenNestConfig.DEFAULT_TRINKET_SELL_HIGHLIGHT_COLOR,
+					() -> RavenNestConfig.HANDLER.instance().trinketSellHighlightColor,
+					rgb -> RavenNestConfig.HANDLER.instance().trinketSellHighlightColor = rgb));
+				continue;
+			}
+
 			hasGeneralFeatures = true;
 			features.option(Option.<Boolean>createBuilder()
 				.name(Component.translatable(feature.getNameKey()))
@@ -260,10 +269,10 @@ public final class RavenNestConfigScreen {
 			.generateScreen(parent);
 	}
 
-	// the toggle of an outline feature, its color and its other options
-	private static OptionGroup outlineGroup(Feature feature, String key, int defaultColor,
+	// the toggle of a feature, its color and its other options
+	private static OptionGroup colorGroup(Feature feature, String key, int defaultColor,
 		IntSupplier color, IntConsumer setColor, Option<?>... extraOptions) {
-		Option<Boolean> outlineOption = Option.<Boolean>createBuilder()
+		Option<Boolean> featureOption = Option.<Boolean>createBuilder()
 			.name(Component.translatable(feature.getNameKey()))
 			.description(OptionDescription.of(Component.translatable(feature.getDescriptionKey())))
 			.binding(
@@ -280,11 +289,11 @@ public final class RavenNestConfigScreen {
 				new Color(defaultColor),
 				() -> new Color(color.getAsInt()),
 				value -> setColor.accept(value.getRGB() & 0xFFFFFF))
-			.available(outlineOption.pendingValue())
+			.available(featureOption.pendingValue())
 			.controller(option -> ColorControllerBuilder.create(option).allowAlpha(false))
 			.build();
 
-		outlineOption.addEventListener((option, event) -> {
+		featureOption.addEventListener((option, event) -> {
 			if (event == OptionEventListener.Event.STATE_CHANGE) {
 				colorOption.setAvailable(option.pendingValue());
 				for (Option<?> extraOption : extraOptions) {
@@ -295,7 +304,7 @@ public final class RavenNestConfigScreen {
 
 		OptionGroup.Builder group = OptionGroup.createBuilder()
 			.name(Component.translatable("ravennest.config.group." + key))
-			.option(outlineOption)
+			.option(featureOption)
 			.option(colorOption);
 		for (Option<?> extraOption : extraOptions) {
 			group.option(extraOption);

@@ -54,5 +54,10 @@
   "ravennest.feature.crafting_highlight": "Crafting Highlight",
   "ravennest.feature.crafting_highlight.description": "In the Crafting menu, replace the rarity background of the items you lack materials for.",
   "ravennest.config.crafting_highlight.not_craftable_color": "Not Craftable Background",
-  "ravennest.config.crafting_highlight.not_craftable_color.description": "Set the background color of items you lack materials for."
+  "ravennest.config.crafting_highlight.not_craftable_color.description": "Set the background color of items you lack materials for.",
+  "ravennest.config.group.trinket_sell_highlight": "Trinket Sell Highlight",
+  "ravennest.feature.trinket_sell_highlight": "Trinket Sell Highlight",
+  "ravennest.feature.trinket_sell_highlight.description": "In the sell screens, replace the rarity background of the trinkets in your inventory.",
+  "ravennest.config.trinket_sell_highlight.color": "Trinket Background",
+  "ravennest.config.trinket_sell_highlight.color.description": "Set the background color of your trinkets in the sell screens."
 }

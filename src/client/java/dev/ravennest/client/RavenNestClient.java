@@ -14,6 +14,7 @@ import dev.ravennest.client.feature.minigoldmimicoutline.MiniGoldMimicOutlineFea
 import dev.ravennest.client.feature.rarity.ItemRarityFeature;
 import dev.ravennest.client.feature.sellprice.ItemSellPriceFeature;
 import dev.ravennest.client.feature.trinketoutline.TrinketOutlineFeature;
+import dev.ravennest.client.feature.trinketsell.TrinketSellHighlightFeature;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.minecraft.resources.Identifier;
@@ -33,6 +34,7 @@ public class RavenNestClient implements ClientModInitializer {
 		FeatureRegistry.register(CraftingHighlightFeature.INSTANCE);
 		FeatureRegistry.register(ChestOutlineFeature.INSTANCE);
 		FeatureRegistry.register(LootbagOutlineFeature.INSTANCE);
+		FeatureRegistry.register(TrinketSellHighlightFeature.INSTANCE);
 		FeatureRegistry.applyInitialStates();
 
 		ClientCommandRegistrationCallback.EVENT.register(RavenNestCommand::register);

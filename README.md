@@ -12,6 +12,7 @@ The mod is compatible with [ModMenu](https://modrinth.com/mod/modmenu), but it's
 - **Mimic Outline**: outlines the bottle mimics (red by default, customisable color), never through walls. Chest mimics are handled by Chest Outline.
 - **Chest Outline**: outlines normal and silver chests (yellow by default, customisable color), never through walls. Chest mimics looking like them are outlined the same way. Opened chests are skipped unless enabled.
 - **Lootbag Outline**: outlines the lootbags (white by default, customisable color), never through walls. Opened lootbags are skipped unless enabled.
+- **Trinket Sell Highlight**: highlights the trinkets of your inventory in the sell screens (pink by default, customisable color), in place of their rarity background.
 
 Each feature can be enabled or disabled independently.
 

@@ -37,6 +37,9 @@ public class RavenNestConfig {
 
 	public static final int DEFAULT_NOT_CRAFTABLE_COLOR = 0xE03131;
 
+	// the light purple (pink) chat color of Minecraft
+	public static final int DEFAULT_TRINKET_SELL_HIGHLIGHT_COLOR = 0xFF55FF;
+
 	@SerialEntry
 	public Map<String, Boolean> featureStates = new LinkedHashMap<>();
 
@@ -93,4 +96,7 @@ public class RavenNestConfig {
 
 	@SerialEntry
 	public int craftingNotCraftableColor = DEFAULT_NOT_CRAFTABLE_COLOR;
+
+	@SerialEntry
+	public int trinketSellHighlightColor = DEFAULT_TRINKET_SELL_HIGHLIGHT_COLOR;
 }
