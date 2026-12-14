@@ -5,12 +5,14 @@ import java.util.function.Function;
 import dev.ravennest.client.RavenNestClient;
 import dev.ravennest.client.config.RavenNestConfig;
 import dev.ravennest.client.feature.FeatureRegistry;
+import dev.ravennest.client.feature.chestoutline.ChestOutlineFeature;
 import dev.ravennest.client.feature.mimicoutline.MimicOutlineFeature;
 import dev.ravennest.client.feature.trinketoutline.TrinketOutlineFeature;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Util;
+import net.minecraft.world.entity.Display;
 import net.minecraft.world.item.ItemStack;
 
 /**
@@ -21,7 +23,7 @@ import net.minecraft.world.item.ItemStack;
 public final class OccludedOutline {
 	private static final String NAMESPACE = "hypixel_ravengard";
 	private static final String TRINKET_PATH = "item/gameplay/trinkets/";
-	// chest mimics (mini_mimic, normal_mimic, silver_mimic) do not match
+	// chest mimics do not match, they are handled by ChestOutlineFeature
 	private static final String BOTTLE_MIMIC_PATH = "entity/bottle_mimic_";
 
 	// the outline shader ignores the vertex alpha, so it can tag our submits; vanilla uses 0xFF
@@ -37,8 +39,9 @@ public final class OccludedOutline {
 	private OccludedOutline() {
 	}
 
-	/** The outline color to give to an item display showing this stack, or 0 for no outline. */
-	public static int colorFor(ItemStack stack) {
+	/** The outline color to give to this item display, or 0 for no outline. */
+	public static int colorFor(Display.ItemDisplay entity) {
+		ItemStack stack = entity.getItemStack();
 		RavenNestConfig config = RavenNestConfig.HANDLER.instance();
 		if (FeatureRegistry.isEnabled(TrinketOutlineFeature.INSTANCE) && isTrinket(stack)) {
 			return marked(config.trinketOutlineColor);
@@ -46,6 +49,9 @@ public final class OccludedOutline {
 		// every piece of a mimic gets the same color, so they merge into a single silhouette
 		if (FeatureRegistry.isEnabled(MimicOutlineFeature.INSTANCE) && isBottleMimic(stack)) {
 			return marked(config.mimicOutlineColor);
+		}
+		if (FeatureRegistry.isEnabled(ChestOutlineFeature.INSTANCE) && ChestOutlineFeature.INSTANCE.shouldOutline(entity)) {
+			return marked(config.chestOutlineColor);
 		}
 		return 0;
 	}

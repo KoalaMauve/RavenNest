@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-// gives trinket and mimic displays an outline color, as the glowing effect would
+// gives trinket, mimic and chest displays an outline color, as the glowing effect would
 @Mixin(DisplayRenderer.ItemDisplayRenderer.class)
 public class ItemDisplayRendererMixin {
 	@Inject(
@@ -17,7 +17,7 @@ public class ItemDisplayRendererMixin {
 		at = @At("TAIL"))
 	private void ravennest$outlineDisplay(Display.ItemDisplay entity, ItemDisplayEntityRenderState state,
 		float partialTicks, CallbackInfo ci) {
-		int color = OccludedOutline.colorFor(entity.getItemStack());
+		int color = OccludedOutline.colorFor(entity);
 		if (color != 0) {
 			state.outlineColor = color;
 		}

@@ -6,6 +6,7 @@ import org.slf4j.LoggerFactory;
 import dev.ravennest.client.command.RavenNestCommand;
 import dev.ravennest.client.config.RavenNestConfig;
 import dev.ravennest.client.feature.FeatureRegistry;
+import dev.ravennest.client.feature.chestoutline.ChestOutlineFeature;
 import dev.ravennest.client.feature.crafting.CraftingHighlightFeature;
 import dev.ravennest.client.feature.mimicoutline.MimicOutlineFeature;
 import dev.ravennest.client.feature.rarity.ItemRarityFeature;
@@ -27,6 +28,7 @@ public class RavenNestClient implements ClientModInitializer {
 		FeatureRegistry.register(TrinketOutlineFeature.INSTANCE);
 		FeatureRegistry.register(MimicOutlineFeature.INSTANCE);
 		FeatureRegistry.register(CraftingHighlightFeature.INSTANCE);
+		FeatureRegistry.register(ChestOutlineFeature.INSTANCE);
 		FeatureRegistry.applyInitialStates();
 
 		ClientCommandRegistrationCallback.EVENT.register(RavenNestCommand::register);

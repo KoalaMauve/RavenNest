@@ -28,6 +28,8 @@ public class RavenNestConfig {
 
 	public static final int DEFAULT_MIMIC_OUTLINE_COLOR = 0xFF0000;
 
+	public static final int DEFAULT_CHEST_OUTLINE_COLOR = 0xFFE000;
+
 	public static final int DEFAULT_NOT_CRAFTABLE_COLOR = 0xE03131;
 
 	@SerialEntry
@@ -68,6 +70,12 @@ public class RavenNestConfig {
 
 	@SerialEntry
 	public int mimicOutlineColor = DEFAULT_MIMIC_OUTLINE_COLOR;
+
+	@SerialEntry
+	public int chestOutlineColor = DEFAULT_CHEST_OUTLINE_COLOR;
+
+	@SerialEntry
+	public boolean chestOutlineOpened = false;
 
 	@SerialEntry
 	public int craftingNotCraftableColor = DEFAULT_NOT_CRAFTABLE_COLOR;

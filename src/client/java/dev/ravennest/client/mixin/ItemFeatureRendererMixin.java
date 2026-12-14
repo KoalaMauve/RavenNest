@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-// draws the silhouette of trinkets and mimics with the depth tested outline instead of the vanilla one
+// draws the silhouette of trinkets, mimics and chests with the depth tested outline instead of the vanilla one
 @Mixin(ItemFeatureRenderer.class)
 public abstract class ItemFeatureRendererMixin extends RenderTypeFeatureRenderer<ItemFeatureRenderer.Submit> {
 	@Shadow
