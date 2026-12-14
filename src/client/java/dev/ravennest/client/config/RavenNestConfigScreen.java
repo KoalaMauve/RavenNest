@@ -13,6 +13,7 @@ import dev.ravennest.client.feature.Feature;
 import dev.ravennest.client.feature.FeatureRegistry;
 import dev.ravennest.client.feature.chestoutline.ChestOutlineFeature;
 import dev.ravennest.client.feature.crafting.CraftingHighlightFeature;
+import dev.ravennest.client.feature.lootbagoutline.LootbagOutlineFeature;
 import dev.ravennest.client.feature.mimicoutline.MimicOutlineFeature;
 import dev.ravennest.client.feature.rarity.ItemRarity;
 import dev.ravennest.client.feature.rarity.ItemRarityFeature;
@@ -24,6 +25,8 @@ import net.minecraft.network.chat.Component;
 import java.awt.Color;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.BooleanSupplier;
+import java.util.function.Consumer;
 import java.util.function.IntConsumer;
 import java.util.function.IntSupplier;
 
@@ -159,21 +162,27 @@ public final class RavenNestConfigScreen {
 			}
 
 			if (feature == ChestOutlineFeature.INSTANCE) {
-				Option<Boolean> openedOption = Option.<Boolean>createBuilder()
-					.name(Component.translatable("ravennest.config.chest_outline.opened"))
-					.description(OptionDescription.of(Component.translatable("ravennest.config.chest_outline.opened.description")))
-					.binding(
-						false,
-						() -> RavenNestConfig.HANDLER.instance().chestOutlineOpened,
-						enabled -> RavenNestConfig.HANDLER.instance().chestOutlineOpened = enabled)
-					.available(FeatureRegistry.isEnabled(feature))
-					.controller(TickBoxControllerBuilder::create)
-					.build();
+				Option<Boolean> openedOption = openedOption(feature, "chest_outline",
+					() -> RavenNestConfig.HANDLER.instance().chestOutlineOpened,
+					enabled -> RavenNestConfig.HANDLER.instance().chestOutlineOpened = enabled);
 
 				category.group(outlineGroup(feature, "chest_outline",
 					RavenNestConfig.DEFAULT_CHEST_OUTLINE_COLOR,
 					() -> RavenNestConfig.HANDLER.instance().chestOutlineColor,
 					rgb -> RavenNestConfig.HANDLER.instance().chestOutlineColor = rgb,
+					openedOption));
+				continue;
+			}
+
+			if (feature == LootbagOutlineFeature.INSTANCE) {
+				Option<Boolean> openedOption = openedOption(feature, "lootbag_outline",
+					() -> RavenNestConfig.HANDLER.instance().lootbagOutlineOpened,
+					enabled -> RavenNestConfig.HANDLER.instance().lootbagOutlineOpened = enabled);
+
+				category.group(outlineGroup(feature, "lootbag_outline",
+					RavenNestConfig.DEFAULT_LOOTBAG_OUTLINE_COLOR,
+					() -> RavenNestConfig.HANDLER.instance().lootbagOutlineColor,
+					rgb -> RavenNestConfig.HANDLER.instance().lootbagOutlineColor = rgb,
 					openedOption));
 				continue;
 			}
@@ -279,6 +288,18 @@ public final class RavenNestConfigScreen {
 			group.option(extraOption);
 		}
 		return group.build();
+	}
+
+	// whether an outline feature also applies to the objects already open
+	private static Option<Boolean> openedOption(Feature feature, String key,
+		BooleanSupplier opened, Consumer<Boolean> setOpened) {
+		return Option.<Boolean>createBuilder()
+			.name(Component.translatable("ravennest.config." + key + ".opened"))
+			.description(OptionDescription.of(Component.translatable("ravennest.config." + key + ".opened.description")))
+			.binding(false, opened::getAsBoolean, setOpened)
+			.available(FeatureRegistry.isEnabled(feature))
+			.controller(TickBoxControllerBuilder::create)
+			.build();
 	}
 
 	private static void setRarityColor(ItemRarity rarity, int rgb) {

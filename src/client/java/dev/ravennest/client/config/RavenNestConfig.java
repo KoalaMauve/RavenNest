@@ -30,6 +30,8 @@ public class RavenNestConfig {
 
 	public static final int DEFAULT_CHEST_OUTLINE_COLOR = 0xFFE000;
 
+	public static final int DEFAULT_LOOTBAG_OUTLINE_COLOR = 0xFFFFFF;
+
 	public static final int DEFAULT_NOT_CRAFTABLE_COLOR = 0xE03131;
 
 	@SerialEntry
@@ -76,6 +78,12 @@ public class RavenNestConfig {
 
 	@SerialEntry
 	public boolean chestOutlineOpened = false;
+
+	@SerialEntry
+	public int lootbagOutlineColor = DEFAULT_LOOTBAG_OUTLINE_COLOR;
+
+	@SerialEntry
+	public boolean lootbagOutlineOpened = false;
 
 	@SerialEntry
 	public int craftingNotCraftableColor = DEFAULT_NOT_CRAFTABLE_COLOR;

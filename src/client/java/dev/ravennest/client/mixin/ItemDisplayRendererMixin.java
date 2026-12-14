@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-// gives trinket, mimic and chest displays an outline color, as the glowing effect would
+// gives trinket, mimic, chest and lootbag displays an outline color, as the glowing effect would
 @Mixin(DisplayRenderer.ItemDisplayRenderer.class)
 public class ItemDisplayRendererMixin {
 	@Inject(

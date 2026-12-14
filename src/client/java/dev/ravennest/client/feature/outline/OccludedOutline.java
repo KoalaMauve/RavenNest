@@ -6,6 +6,7 @@ import dev.ravennest.client.RavenNestClient;
 import dev.ravennest.client.config.RavenNestConfig;
 import dev.ravennest.client.feature.FeatureRegistry;
 import dev.ravennest.client.feature.chestoutline.ChestOutlineFeature;
+import dev.ravennest.client.feature.lootbagoutline.LootbagOutlineFeature;
 import dev.ravennest.client.feature.mimicoutline.MimicOutlineFeature;
 import dev.ravennest.client.feature.trinketoutline.TrinketOutlineFeature;
 import net.minecraft.client.renderer.rendertype.RenderType;
@@ -25,6 +26,10 @@ public final class OccludedOutline {
 	private static final String TRINKET_PATH = "item/gameplay/trinkets/";
 	// chest mimics do not match, they are handled by ChestOutlineFeature
 	private static final String BOTTLE_MIMIC_PATH = "entity/bottle_mimic_";
+	// the unnumbered bag, and the numbered ones which get the open suffix once opened
+	private static final String LOOTBAG_PATH = "item/gameplay/lootbag";
+	private static final String NUMBERED_LOOTBAG_PATH = "item/gameplay/lootbags/";
+	private static final String OPENED_LOOTBAG_SUFFIX = "_open";
 
 	// the outline shader ignores the vertex alpha, so it can tag our submits; vanilla uses 0xFF
 	private static final int MARKER_ALPHA = 0xFE;
@@ -53,6 +58,10 @@ public final class OccludedOutline {
 		if (FeatureRegistry.isEnabled(ChestOutlineFeature.INSTANCE) && ChestOutlineFeature.INSTANCE.shouldOutline(entity)) {
 			return marked(config.chestOutlineColor);
 		}
+		if (FeatureRegistry.isEnabled(LootbagOutlineFeature.INSTANCE) && isLootbag(stack)
+			&& (config.lootbagOutlineOpened || !isOpenedLootbag(stack))) {
+			return marked(config.lootbagOutlineColor);
+		}
 		return 0;
 	}
 
@@ -72,11 +81,24 @@ public final class OccludedOutline {
 		return hasModel(stack, BOTTLE_MIMIC_PATH);
 	}
 
+	public static boolean isLootbag(ItemStack stack) {
+		String path = modelPath(stack);
+		return path != null && (path.equals(LOOTBAG_PATH) || path.startsWith(NUMBERED_LOOTBAG_PATH));
+	}
+
+	private static boolean isOpenedLootbag(ItemStack stack) {
+		return isLootbag(stack) && modelPath(stack).endsWith(OPENED_LOOTBAG_SUFFIX);
+	}
+
 	private static boolean hasModel(ItemStack stack, String pathPrefix) {
+		String path = modelPath(stack);
+		return path != null && path.startsWith(pathPrefix);
+	}
+
+	// the model of the stack if it comes from Ravengard, null otherwise
+	private static String modelPath(ItemStack stack) {
 		Identifier model = stack.get(DataComponents.ITEM_MODEL);
-		return model != null
-			&& model.getNamespace().equals(NAMESPACE)
-			&& model.getPath().startsWith(pathPrefix);
+		return model != null && model.getNamespace().equals(NAMESPACE) ? model.getPath() : null;
 	}
 
 	private static int marked(int rgb) {
