@@ -26,6 +26,8 @@ public class RavenNestConfig {
 
 	public static final int DEFAULT_TRINKET_OUTLINE_COLOR = 0x40E0FF;
 
+	public static final int DEFAULT_NOT_CRAFTABLE_COLOR = 0xE03131;
+
 	@SerialEntry
 	public Map<String, Boolean> featureStates = new LinkedHashMap<>();
 
@@ -61,4 +63,7 @@ public class RavenNestConfig {
 
 	@SerialEntry
 	public int trinketOutlineColor = DEFAULT_TRINKET_OUTLINE_COLOR;
+
+	@SerialEntry
+	public int craftingNotCraftableColor = DEFAULT_NOT_CRAFTABLE_COLOR;
 }

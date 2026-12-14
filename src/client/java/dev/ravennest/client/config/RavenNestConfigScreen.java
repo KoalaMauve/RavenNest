@@ -11,6 +11,7 @@ import dev.isxander.yacl3.api.controller.ColorControllerBuilder;
 import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
 import dev.ravennest.client.feature.Feature;
 import dev.ravennest.client.feature.FeatureRegistry;
+import dev.ravennest.client.feature.crafting.CraftingHighlightFeature;
 import dev.ravennest.client.feature.rarity.ItemRarity;
 import dev.ravennest.client.feature.rarity.ItemRarityFeature;
 import dev.ravennest.client.feature.sellprice.ItemSellPriceFeature;
@@ -169,6 +170,42 @@ public final class RavenNestConfigScreen {
 					.name(Component.translatable("ravennest.config.group.trinket_outline"))
 					.option(trinketOutlineOption)
 					.option(trinketOutlineColorOption)
+					.build());
+				continue;
+			}
+
+			if (feature == CraftingHighlightFeature.INSTANCE) {
+				Option<Boolean> craftingOption = Option.<Boolean>createBuilder()
+					.name(Component.translatable(feature.getNameKey()))
+					.description(OptionDescription.of(Component.translatable(feature.getDescriptionKey())))
+					.binding(
+						feature.isEnabledByDefault(),
+						() -> FeatureRegistry.isEnabled(feature),
+						enabled -> FeatureRegistry.setEnabled(feature, enabled))
+					.controller(TickBoxControllerBuilder::create)
+					.build();
+
+				Option<Color> notCraftableColorOption = Option.<Color>createBuilder()
+					.name(Component.translatable("ravennest.config.crafting_highlight.not_craftable_color"))
+					.description(OptionDescription.of(Component.translatable("ravennest.config.crafting_highlight.not_craftable_color.description")))
+					.binding(
+						new Color(RavenNestConfig.DEFAULT_NOT_CRAFTABLE_COLOR),
+						() -> new Color(RavenNestConfig.HANDLER.instance().craftingNotCraftableColor),
+						color -> RavenNestConfig.HANDLER.instance().craftingNotCraftableColor = color.getRGB() & 0xFFFFFF)
+					.available(craftingOption.pendingValue())
+					.controller(option -> ColorControllerBuilder.create(option).allowAlpha(false))
+					.build();
+
+				craftingOption.addEventListener((option, event) -> {
+					if (event == OptionEventListener.Event.STATE_CHANGE) {
+						notCraftableColorOption.setAvailable(option.pendingValue());
+					}
+				});
+
+				category.group(OptionGroup.createBuilder()
+					.name(Component.translatable("ravennest.config.group.crafting_highlight"))
+					.option(craftingOption)
+					.option(notCraftableColorOption)
 					.build());
 				continue;
 			}

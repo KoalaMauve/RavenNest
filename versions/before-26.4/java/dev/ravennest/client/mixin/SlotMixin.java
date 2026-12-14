@@ -1,5 +1,6 @@
 package dev.ravennest.client.mixin;
 
+import dev.ravennest.client.feature.crafting.CraftingBackgroundRenderer;
 import dev.ravennest.client.feature.rarity.ItemRarityBackgroundRenderer;
 import dev.ravennest.client.feature.rarity.ItemRarityFeature;
 import dev.ravennest.client.feature.sellprice.ItemSellPriceRenderer;
@@ -18,9 +19,22 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class SlotMixin {
 	@Inject(method = "extractSlot", at = @At("HEAD"))
 	private void ravennest$renderRarityBackground(GuiGraphicsExtractor guiGraphics, Slot slot, int mouseX, int mouseY, CallbackInfo ci) {
-		if (ItemRarityFeature.isEnabled()) {
+		if (!CraftingBackgroundRenderer.render(guiGraphics, slot.x, slot.y, slot) && ItemRarityFeature.isEnabled()) {
 			ItemRarityBackgroundRenderer.render(guiGraphics, slot);
 		}
+	}
+
+	// render the item without the rarity layer of the resource pack when the background is replaced
+	@Redirect(
+		method = "extractSlot",
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/world/inventory/Slot;getItem()Lnet/minecraft/world/item/ItemStack;",
+			ordinal = 0
+		)
+	)
+	private ItemStack ravennest$getDisplayStack(Slot slot) {
+		return CraftingBackgroundRenderer.getDisplayStack(slot);
 	}
 
 	// redirect vanilla itemDecorations (stack numbers) to control & replace it by a custom text renderer

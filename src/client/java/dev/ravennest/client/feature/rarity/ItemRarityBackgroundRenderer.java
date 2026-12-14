@@ -22,7 +22,9 @@ public final class ItemRarityBackgroundRenderer {
 			return;
 		}
 
-		ItemRarityAnalyzer.analyze(stack).ifPresent(rarity ->
+		ItemRarityAnalyzer.analyze(stack)
+			.or(() -> ItemRarityAnalyzer.analyzeModelData(stack))
+			.ifPresent(rarity ->
 			GuiQuads.fill(guiGraphics, x, y, SLOT_SIZE, SLOT_SIZE, rarity.getArgb(BACKGROUND_ALPHA)));
 	}
 }
