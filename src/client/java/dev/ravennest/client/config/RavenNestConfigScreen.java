@@ -16,6 +16,7 @@ import dev.ravennest.client.feature.crafting.CraftingHighlightFeature;
 import dev.ravennest.client.feature.lootbagoutline.LootbagOutlineFeature;
 import dev.ravennest.client.feature.mimicoutline.MimicOutlineFeature;
 import dev.ravennest.client.feature.minigoldmimicoutline.MiniGoldMimicOutlineFeature;
+import dev.ravennest.client.feature.nugginsoutline.NugginsOutlineFeature;
 import dev.ravennest.client.feature.spikeoutline.SpikeOutlineFeature;
 import dev.ravennest.client.feature.rarity.ItemRarity;
 import dev.ravennest.client.feature.rarity.ItemRarityFeature;
@@ -44,7 +45,10 @@ public final class RavenNestConfigScreen {
 		ConfigCategory.Builder outlines = ConfigCategory.createBuilder()
 			.name(Component.translatable("ravennest.config.category.outlines"));
 
-		OptionGroup.Builder features = OptionGroup.createBuilder()
+		ConfigCategory.Builder elusive = ConfigCategory.createBuilder()
+			.name(Component.translatable("ravennest.config.category.elusive_mobs"));
+
+		OptionGroup.Builder features =OptionGroup.createBuilder()
 			.name(Component.translatable("ravennest.config.group.features"));
 		boolean hasGeneralFeatures = false;
 
@@ -168,10 +172,18 @@ public final class RavenNestConfigScreen {
 			}
 
 			if (feature == MiniGoldMimicOutlineFeature.INSTANCE) {
-				outlines.group(colorGroup(feature, "mini_gold_mimic_outline",
+				elusive.group(colorGroup(feature, "mini_gold_mimic_outline",
 					RavenNestConfig.DEFAULT_MINI_GOLD_MIMIC_OUTLINE_COLOR,
 					() -> RavenNestConfig.HANDLER.instance().miniGoldMimicOutlineColor,
 					rgb -> RavenNestConfig.HANDLER.instance().miniGoldMimicOutlineColor = rgb));
+				continue;
+			}
+
+			if (feature == NugginsOutlineFeature.INSTANCE) {
+				elusive.group(colorGroup(feature, "nuggins_outline",
+					RavenNestConfig.DEFAULT_NUGGINS_OUTLINE_COLOR,
+					() -> RavenNestConfig.HANDLER.instance().nugginsOutlineColor,
+					rgb -> RavenNestConfig.HANDLER.instance().nugginsOutlineColor = rgb));
 				continue;
 			}
 
@@ -273,6 +285,7 @@ public final class RavenNestConfigScreen {
 			.title(Component.translatable("ravennest.config.title"))
 			.category(general.build())
 			.category(outlines.build())
+			.category(elusive.build())
 			.save(RavenNestConfig.HANDLER::save)
 			.build()
 			.generateScreen(parent);

@@ -11,6 +11,7 @@ import dev.ravennest.client.feature.crafting.CraftingHighlightFeature;
 import dev.ravennest.client.feature.lootbagoutline.LootbagOutlineFeature;
 import dev.ravennest.client.feature.mimicoutline.MimicOutlineFeature;
 import dev.ravennest.client.feature.minigoldmimicoutline.MiniGoldMimicOutlineFeature;
+import dev.ravennest.client.feature.nugginsoutline.NugginsOutlineFeature;
 import dev.ravennest.client.feature.rarity.ItemRarityFeature;
 import dev.ravennest.client.feature.sellprice.ItemSellPriceFeature;
 import dev.ravennest.client.feature.spikeoutline.SpikeOutlineFeature;
@@ -32,6 +33,7 @@ public class RavenNestClient implements ClientModInitializer {
 		FeatureRegistry.register(TrinketOutlineFeature.INSTANCE);
 		FeatureRegistry.register(MimicOutlineFeature.INSTANCE);
 		FeatureRegistry.register(MiniGoldMimicOutlineFeature.INSTANCE);
+		FeatureRegistry.register(NugginsOutlineFeature.INSTANCE);
 		FeatureRegistry.register(SpikeOutlineFeature.INSTANCE);
 		FeatureRegistry.register(CraftingHighlightFeature.INSTANCE);
 		FeatureRegistry.register(ChestOutlineFeature.INSTANCE);

@@ -31,6 +31,9 @@ public class RavenNestConfig {
 	// the gold chat color of Minecraft
 	public static final int DEFAULT_MINI_GOLD_MIMIC_OUTLINE_COLOR = 0xFFAA00;
 
+	// same orange as the mini gold mimic
+	public static final int DEFAULT_NUGGINS_OUTLINE_COLOR = DEFAULT_MINI_GOLD_MIMIC_OUTLINE_COLOR;
+
 	public static final int DEFAULT_SPIKE_OUTLINE_COLOR = 0xFF0000;
 
 	public static final int DEFAULT_CHEST_OUTLINE_COLOR = 0xFFE000;
@@ -83,6 +86,9 @@ public class RavenNestConfig {
 
 	@SerialEntry
 	public int miniGoldMimicOutlineColor = DEFAULT_MINI_GOLD_MIMIC_OUTLINE_COLOR;
+
+	@SerialEntry
+	public int nugginsOutlineColor = DEFAULT_NUGGINS_OUTLINE_COLOR;
 
 	@SerialEntry
 	public int spikeOutlineColor = DEFAULT_SPIKE_OUTLINE_COLOR;
