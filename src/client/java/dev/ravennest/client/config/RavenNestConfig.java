@@ -76,7 +76,7 @@ public class RavenNestConfig {
 	public boolean itemSellPriceDisableInShops = false;
 
 	@SerialEntry
-	public List<String> itemSellPriceShopContainerNames = new ArrayList<>(List.of("Blacksmith", "Armorer", "Alchemist"));
+	public List<String> itemSellPriceShopContainerNames = new ArrayList<>(List.of("Blacksmith", "Armorer", "Alchemist", "Free Gear"));
 
 	@SerialEntry
 	public int trinketOutlineColor = DEFAULT_TRINKET_OUTLINE_COLOR;
