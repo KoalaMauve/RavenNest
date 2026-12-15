@@ -9,6 +9,7 @@ import dev.ravennest.client.feature.chestoutline.ChestOutlineFeature;
 import dev.ravennest.client.feature.lootbagoutline.LootbagOutlineFeature;
 import dev.ravennest.client.feature.mimicoutline.MimicOutlineFeature;
 import dev.ravennest.client.feature.minigoldmimicoutline.MiniGoldMimicOutlineFeature;
+import dev.ravennest.client.feature.spikeoutline.SpikeOutlineFeature;
 import dev.ravennest.client.feature.trinketoutline.TrinketOutlineFeature;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.core.component.DataComponents;
@@ -28,6 +29,8 @@ public final class OccludedOutline {
 	// chest mimics do not match, they are handled by ChestOutlineFeature
 	private static final String BOTTLE_MIMIC_PATH = "entity/bottle_mimic_";
 	private static final String MINI_GOLD_MIMIC_PATH = "entity/mini_mimic/";
+	// the bone spikes (splinter) of the skeleton warrior
+	private static final String SPIKE_PATH = "item/gameplay/entity/splinter";
 	// the unnumbered bag, and the numbered ones which get the open suffix once opened
 	private static final String LOOTBAG_PATH = "item/gameplay/lootbag";
 	private static final String NUMBERED_LOOTBAG_PATH = "item/gameplay/lootbags/";
@@ -60,6 +63,9 @@ public final class OccludedOutline {
 		if (FeatureRegistry.isEnabled(MiniGoldMimicOutlineFeature.INSTANCE) && isMiniGoldMimic(stack)) {
 			return marked(config.miniGoldMimicOutlineColor);
 		}
+		if (FeatureRegistry.isEnabled(SpikeOutlineFeature.INSTANCE) && isSpike(stack)) {
+			return marked(config.spikeOutlineColor);
+		}
 		if (FeatureRegistry.isEnabled(ChestOutlineFeature.INSTANCE) && ChestOutlineFeature.INSTANCE.shouldOutline(entity)) {
 			return marked(config.chestOutlineColor);
 		}
@@ -88,6 +94,11 @@ public final class OccludedOutline {
 
 	public static boolean isMiniGoldMimic(ItemStack stack) {
 		return hasModel(stack, MINI_GOLD_MIMIC_PATH);
+	}
+
+	public static boolean isSpike(ItemStack stack) {
+		Identifier model = stack.get(DataComponents.ITEM_MODEL);
+		return model != null && model.getNamespace().equals(NAMESPACE) && model.getPath().equals(SPIKE_PATH);
 	}
 
 	public static boolean isLootbag(ItemStack stack) {

@@ -16,6 +16,7 @@ import dev.ravennest.client.feature.crafting.CraftingHighlightFeature;
 import dev.ravennest.client.feature.lootbagoutline.LootbagOutlineFeature;
 import dev.ravennest.client.feature.mimicoutline.MimicOutlineFeature;
 import dev.ravennest.client.feature.minigoldmimicoutline.MiniGoldMimicOutlineFeature;
+import dev.ravennest.client.feature.spikeoutline.SpikeOutlineFeature;
 import dev.ravennest.client.feature.rarity.ItemRarity;
 import dev.ravennest.client.feature.rarity.ItemRarityFeature;
 import dev.ravennest.client.feature.sellprice.ItemSellPriceFeature;
@@ -171,6 +172,14 @@ public final class RavenNestConfigScreen {
 					RavenNestConfig.DEFAULT_MINI_GOLD_MIMIC_OUTLINE_COLOR,
 					() -> RavenNestConfig.HANDLER.instance().miniGoldMimicOutlineColor,
 					rgb -> RavenNestConfig.HANDLER.instance().miniGoldMimicOutlineColor = rgb));
+				continue;
+			}
+
+			if (feature == SpikeOutlineFeature.INSTANCE) {
+				outlines.group(colorGroup(feature, "spike_outline",
+					RavenNestConfig.DEFAULT_SPIKE_OUTLINE_COLOR,
+					() -> RavenNestConfig.HANDLER.instance().spikeOutlineColor,
+					rgb -> RavenNestConfig.HANDLER.instance().spikeOutlineColor = rgb));
 				continue;
 			}
 

@@ -10,6 +10,7 @@ The mod is compatible with [ModMenu](https://modrinth.com/mod/modmenu), but it's
 - **Sell price overlay**: displays an item's sell price directly on its slot.
 - **Trinket Outline**: outlines the trinkets on the ground (glowing effect, customisable color), never through walls.
 - **Mimic Outline**: outlines the bottle mimics (red by default, customisable color), never through walls. Chest mimics are not outlined by this feature.
+- **Spike Outline**: outlines the bone spikes of the skeleton warrior (red by default, customisable color), never through walls.
 - **Chest Outline**: outlines normal and silver chests (yellow by default, customisable color), never through walls. Chest mimics looking like them are outlined the same way. Opened chests are skipped unless enabled.
 - **Lootbag Outline**: outlines the lootbags (white by default, customisable color), never through walls. Opened lootbags are skipped unless enabled.
 - **Trinket Sell Highlight**: highlights the trinkets of your inventory in the sell screens (pink by default, customisable color).
