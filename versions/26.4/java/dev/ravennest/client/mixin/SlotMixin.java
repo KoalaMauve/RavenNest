@@ -38,7 +38,7 @@ public abstract class SlotMixin {
 		SlotWidget widget = (SlotWidget) (Object) this;
 		int x = widget.getX() + 1;
 		int y = widget.getY() + 1;
-		if (!SlotHighlightRenderer.render(guiGraphics, x, y, this.slot) && ItemRarityFeature.isEnabled()) {
+		if (!SlotHighlightRenderer.render(guiGraphics, x, y, this.slot) && ItemRarityFeature.isActive()) {
 			ItemRarityBackgroundRenderer.render(guiGraphics, x, y, this.slot.getItem());
 		}
 	}

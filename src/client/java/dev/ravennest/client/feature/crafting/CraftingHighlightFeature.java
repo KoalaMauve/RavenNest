@@ -28,7 +28,7 @@ public final class CraftingHighlightFeature implements Feature {
 	public void onDisable() {
 	}
 
-	public static boolean isEnabled() {
-		return FeatureRegistry.isEnabled(INSTANCE);
+	public static boolean isActive() {
+		return FeatureRegistry.isActive(INSTANCE);
 	}
 }

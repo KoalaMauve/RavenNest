@@ -3,7 +3,7 @@
 RavenNest is an "helper" mod for the **Ravenguard** gamemode on Hypixel. 
 It adds information and visual overlays directly into the game's interface to make farming and sorting items easier.
 
-The mod is compatible with [ModMenu](https://modrinth.com/mod/modmenu), but it's not required.
+The mod requires the [Hypixel Mod API](https://modrinth.com/mod/hypixel-mod-api) mod. It is compatible with [ModMenu](https://modrinth.com/mod/modmenu), but it's not required.
 ## Features
 
 - **Item rarity background**: displays a background color behind items based on their rarity, in the hotbar and/or the inventory (toggleable separately).
@@ -15,7 +15,7 @@ The mod is compatible with [ModMenu](https://modrinth.com/mod/modmenu), but it's
 - **Lootbag Outline**: outlines the lootbags (white by default, customisable color), never through walls. Opened lootbags are skipped unless enabled.
 - **Trinket Sell Highlight**: highlights the trinkets of your inventory in the sell screens (pink by default, customisable color).
 
-Each feature can be enabled or disabled independently.
+Each feature can be enabled or disabled independently. They only act while you are in Ravengard.
 
 ## HUD
 

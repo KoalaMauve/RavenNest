@@ -24,7 +24,7 @@ public final class CraftingHighlight {
 	// the background color of the slot, if it is highlighted
 	public static OptionalInt colorFor(Slot slot) {
 		// the player inventory keeps its rarity background
-		boolean highlighted = CraftingHighlightFeature.isEnabled() && !(slot.container instanceof Inventory)
+		boolean highlighted = CraftingHighlightFeature.isActive() && !(slot.container instanceof Inventory)
 			&& isNotCraftable(slot.getItem()) && isCraftingMenuOpen();
 		return highlighted
 			? OptionalInt.of(RavenNestConfig.HANDLER.instance().craftingNotCraftableColor)

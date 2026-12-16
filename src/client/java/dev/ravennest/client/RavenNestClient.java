@@ -18,6 +18,7 @@ import dev.ravennest.client.feature.spikeoutline.SpikeOutlineFeature;
 import dev.ravennest.client.feature.trinketoutline.TrinketOutlineFeature;
 import dev.ravennest.client.feature.trinketsell.TrinketSellHighlightFeature;
 import dev.ravennest.client.hud.HudManager;
+import dev.ravennest.client.location.RavengardDetector;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.minecraft.resources.Identifier;
@@ -29,6 +30,7 @@ public class RavenNestClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		RavenNestConfig.HANDLER.load();
+		RavengardDetector.init();
 		FeatureRegistry.register(ItemRarityFeature.INSTANCE);
 		FeatureRegistry.register(ItemSellPriceFeature.INSTANCE);
 		FeatureRegistry.register(TrinketOutlineFeature.INSTANCE);

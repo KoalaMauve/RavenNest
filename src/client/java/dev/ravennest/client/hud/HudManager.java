@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Set;
 
 import dev.ravennest.client.RavenNestClient;
+import dev.ravennest.client.location.RavengardDetector;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -85,8 +86,8 @@ public final class HudManager {
 
 	private static void renderInGame(GuiGraphicsExtractor guiGraphics) {
 		Minecraft client = Minecraft.getInstance();
-		// hidden with F1, and the editor draws the elements itself
-		if (client.gui.hud.isHidden() || client.gui.screen() instanceof HudEditorScreen) {
+		// only in Ravengard, hidden with F1, and the editor draws the elements itself
+		if (!RavengardDetector.isInRavengard() || client.gui.hud.isHidden() || client.gui.screen() instanceof HudEditorScreen) {
 			return;
 		}
 

@@ -1,6 +1,7 @@
 package dev.ravennest.client.feature;
 
 import dev.ravennest.client.config.RavenNestConfig;
+import dev.ravennest.client.location.RavengardDetector;
 
 import java.util.Collection;
 import java.util.LinkedHashMap;
@@ -24,6 +25,11 @@ public final class FeatureRegistry {
 	public static boolean isEnabled(Feature feature) {
 		return RavenNestConfig.HANDLER.instance().featureStates
 			.getOrDefault(feature.getId(), feature.isEnabledByDefault());
+	}
+
+	// whether the feature has to act: enabled by the player, and only in Ravengard
+	public static boolean isActive(Feature feature) {
+		return RavengardDetector.isInRavengard() && isEnabled(feature);
 	}
 
 	public static void setEnabled(Feature feature, boolean enabled) {

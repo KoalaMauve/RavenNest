@@ -55,26 +55,26 @@ public final class OccludedOutline {
 	public static int colorFor(Display.ItemDisplay entity) {
 		ItemStack stack = entity.getItemStack();
 		RavenNestConfig config = RavenNestConfig.HANDLER.instance();
-		if (FeatureRegistry.isEnabled(TrinketOutlineFeature.INSTANCE) && isTrinket(stack)) {
+		if (FeatureRegistry.isActive(TrinketOutlineFeature.INSTANCE) && isTrinket(stack)) {
 			return marked(config.trinketOutlineColor);
 		}
 		// every piece of a mimic gets the same color, so they merge into a single silhouette
-		if (FeatureRegistry.isEnabled(MimicOutlineFeature.INSTANCE) && isBottleMimic(stack)) {
+		if (FeatureRegistry.isActive(MimicOutlineFeature.INSTANCE) && isBottleMimic(stack)) {
 			return marked(config.mimicOutlineColor);
 		}
-		if (FeatureRegistry.isEnabled(MiniGoldMimicOutlineFeature.INSTANCE) && isMiniGoldMimic(stack)) {
+		if (FeatureRegistry.isActive(MiniGoldMimicOutlineFeature.INSTANCE) && isMiniGoldMimic(stack)) {
 			return marked(config.miniGoldMimicOutlineColor);
 		}
-		if (FeatureRegistry.isEnabled(NugginsOutlineFeature.INSTANCE) && isNuggins(stack)) {
+		if (FeatureRegistry.isActive(NugginsOutlineFeature.INSTANCE) && isNuggins(stack)) {
 			return marked(config.nugginsOutlineColor);
 		}
-		if (FeatureRegistry.isEnabled(SpikeOutlineFeature.INSTANCE) && isSpike(stack)) {
+		if (FeatureRegistry.isActive(SpikeOutlineFeature.INSTANCE) && isSpike(stack)) {
 			return marked(config.spikeOutlineColor);
 		}
-		if (FeatureRegistry.isEnabled(ChestOutlineFeature.INSTANCE) && ChestOutlineFeature.INSTANCE.shouldOutline(entity)) {
+		if (FeatureRegistry.isActive(ChestOutlineFeature.INSTANCE) && ChestOutlineFeature.INSTANCE.shouldOutline(entity)) {
 			return marked(config.chestOutlineColor);
 		}
-		if (FeatureRegistry.isEnabled(LootbagOutlineFeature.INSTANCE) && isLootbag(stack)
+		if (FeatureRegistry.isActive(LootbagOutlineFeature.INSTANCE) && isLootbag(stack)
 			&& (config.lootbagOutlineOpened || !isOpenedLootbag(stack))) {
 			return marked(config.lootbagOutlineColor);
 		}

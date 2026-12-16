@@ -19,6 +19,7 @@ subprojects {
 	repositories {
 		maven { url "https://maven.isxander.dev/releases" }
 		maven { url "https://maven.terraformersmc.com/" }
+		maven { url "https://repo.hypixel.net/repository/Hypixel/" }
 	}
 
 	loom {
@@ -59,6 +60,8 @@ subprojects {
 		implementation "net.fabricmc:fabric-loader:${loader_version}"
 		implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
 		implementation "dev.isxander:yet-another-config-lib:${yacl_version}"
+		// provided at runtime by the Hypixel Mod API mod
+		compileOnly "net.hypixel:mod-api:${hypixel_mod_api_version}"
 		// optionnal
 		implementation "com.terraformersmc:modmenu:${modmenu_version}"
 	}

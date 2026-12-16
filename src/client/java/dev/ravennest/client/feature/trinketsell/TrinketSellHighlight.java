@@ -24,7 +24,7 @@ public final class TrinketSellHighlight {
 	// the background color of the slot, if it is highlighted
 	public static OptionalInt colorFor(Slot slot) {
 		// the items of the container are not highlighted
-		boolean highlighted = TrinketSellHighlightFeature.isEnabled() && slot.container instanceof Inventory
+		boolean highlighted = TrinketSellHighlightFeature.isActive() && slot.container instanceof Inventory
 			&& OccludedOutline.isTrinket(slot.getItem()) && isSellScreenOpen();
 		return highlighted
 			? OptionalInt.of(RavenNestConfig.HANDLER.instance().trinketSellHighlightColor)

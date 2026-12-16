@@ -19,7 +19,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class SlotMixin {
 	@Inject(method = "extractSlot", at = @At("HEAD"))
 	private void ravennest$renderRarityBackground(GuiGraphicsExtractor guiGraphics, Slot slot, int mouseX, int mouseY, CallbackInfo ci) {
-		if (!SlotHighlightRenderer.render(guiGraphics, slot.x, slot.y, slot) && ItemRarityFeature.isEnabled()) {
+		if (!SlotHighlightRenderer.render(guiGraphics, slot.x, slot.y, slot) && ItemRarityFeature.isActive()) {
 			ItemRarityBackgroundRenderer.render(guiGraphics, slot);
 		}
 	}

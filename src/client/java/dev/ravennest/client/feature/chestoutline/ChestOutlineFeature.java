@@ -75,7 +75,7 @@ public final class ChestOutlineFeature implements Feature {
 
 	private void findOpenChests(Minecraft client) {
 		openPieces.clear();
-		if (client.level == null || !FeatureRegistry.isEnabled(this)
+		if (client.level == null || !FeatureRegistry.isActive(this)
 			|| RavenNestConfig.HANDLER.instance().chestOutlineOpened) {
 			return;
 		}
