@@ -6,6 +6,8 @@ import org.slf4j.LoggerFactory;
 import dev.ravennest.client.command.RavenNestCommand;
 import dev.ravennest.client.config.RavenNestConfig;
 import dev.ravennest.client.feature.FeatureRegistry;
+import dev.ravennest.client.feature.bowcharge.BowChargeFeature;
+import dev.ravennest.client.feature.bowcharge.BowChargeWidget;
 import dev.ravennest.client.feature.chestoutline.ChestOutlineFeature;
 import dev.ravennest.client.feature.crafting.CraftingHighlightFeature;
 import dev.ravennest.client.feature.defense.DefenseTotalFeature;
@@ -45,9 +47,11 @@ public class RavenNestClient implements ClientModInitializer {
 		FeatureRegistry.register(LootbagOutlineFeature.INSTANCE);
 		FeatureRegistry.register(TrinketSellHighlightFeature.INSTANCE);
 		FeatureRegistry.register(DefenseTotalFeature.INSTANCE);
+		FeatureRegistry.register(BowChargeFeature.INSTANCE);
 		FeatureRegistry.applyInitialStates();
 		HudManager.init();
 		HudManager.register(new DefenseTotalWidget());
+		HudManager.register(new BowChargeWidget());
 
 		ClientCommandRegistrationCallback.EVENT.register(RavenNestCommand::register);
 	}

@@ -78,5 +78,7 @@
   "ravennest.feature.defense_total": "Total Defense",
   "ravennest.feature.defense_total.description": "Show on the HUD the total defense of your armor and of your 4 accessory slots. Move it with /rn hud.",
   "ravennest.config.defense_total.color": "Text Color",
-  "ravennest.config.defense_total.color.description": "Set the color of the total defense text."
+  "ravennest.config.defense_total.color.description": "Set the color of the total defense text.",
+  "ravennest.feature.bow_charge": "Bow Charge Bar",
+  "ravennest.feature.bow_charge.description": "While holding a bow, show on the HUD how far it is drawn. Move it with /rn hud."
 }
