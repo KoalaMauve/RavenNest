@@ -1,5 +1,8 @@
 {
   "ravennest.config.title": "RavenNest Config",
+  "ravennest.hud.title": "RavenNest HUD Editor",
+  "ravennest.hud.help": "Drag to move, scroll to resize",
+  "ravennest.hud.reset": "Reset",
   "ravennest.config.category.general": "General",
   "ravennest.config.category.outlines": "Outlines",
   "ravennest.config.category.elusive_mobs": "Elusive Mobs",

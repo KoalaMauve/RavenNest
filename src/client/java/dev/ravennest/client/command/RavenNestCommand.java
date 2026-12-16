@@ -4,6 +4,7 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 
 import dev.ravennest.client.config.RavenNestConfigScreen;
+import dev.ravennest.client.hud.HudEditorScreen;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.client.Minecraft;
@@ -19,13 +20,22 @@ public class RavenNestCommand {
 		return ClientCommands.literal(name)
 			.executes(ctx -> openConfigScreen())
 			.then(ClientCommands.literal("config")
-				.executes(ctx -> openConfigScreen()));
+				.executes(ctx -> openConfigScreen()))
+			.then(ClientCommands.literal("hud")
+				.executes(ctx -> openHudEditor()));
 	}
 
 	private static int openConfigScreen() {
 		Minecraft client = Minecraft.getInstance();
 		// add to queue to avoid insta close due to chat closing
 		client.execute(() -> client.gui.setScreen(RavenNestConfigScreen.create(client.gui.screen())));
+		return 1;
+	}
+
+	private static int openHudEditor() {
+		Minecraft client = Minecraft.getInstance();
+		// same as the config screen
+		client.execute(() -> client.gui.setScreen(new HudEditorScreen()));
 		return 1;
 	}
 }

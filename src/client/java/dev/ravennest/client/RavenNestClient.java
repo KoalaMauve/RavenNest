@@ -17,6 +17,7 @@ import dev.ravennest.client.feature.sellprice.ItemSellPriceFeature;
 import dev.ravennest.client.feature.spikeoutline.SpikeOutlineFeature;
 import dev.ravennest.client.feature.trinketoutline.TrinketOutlineFeature;
 import dev.ravennest.client.feature.trinketsell.TrinketSellHighlightFeature;
+import dev.ravennest.client.hud.HudManager;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.minecraft.resources.Identifier;
@@ -40,6 +41,7 @@ public class RavenNestClient implements ClientModInitializer {
 		FeatureRegistry.register(LootbagOutlineFeature.INSTANCE);
 		FeatureRegistry.register(TrinketSellHighlightFeature.INSTANCE);
 		FeatureRegistry.applyInitialStates();
+		HudManager.init();
 
 		ClientCommandRegistrationCallback.EVENT.register(RavenNestCommand::register);
 	}

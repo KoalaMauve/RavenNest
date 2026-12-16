@@ -6,6 +6,7 @@ import dev.isxander.yacl3.config.v2.api.SerialEntry;
 import dev.isxander.yacl3.config.v2.api.serializer.GsonConfigSerializerBuilder;
 import dev.ravennest.client.RavenNestClient;
 import dev.ravennest.client.feature.rarity.ItemRarity;
+import dev.ravennest.client.hud.HudPlacement;
 import net.fabricmc.loader.api.FabricLoader;
 
 import java.util.ArrayList;
@@ -110,4 +111,8 @@ public class RavenNestConfig {
 
 	@SerialEntry
 	public int trinketSellHighlightColor = DEFAULT_TRINKET_SELL_HIGHLIGHT_COLOR;
+
+	// position and scale of the HUD elements moved by the player, by id
+	@SerialEntry
+	public Map<String, HudPlacement> hudPlacements = new LinkedHashMap<>();
 }

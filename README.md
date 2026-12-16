@@ -17,6 +17,12 @@ The mod is compatible with [ModMenu](https://modrinth.com/mod/modmenu), but it's
 
 Each feature can be enabled or disabled independently.
 
+## HUD
+
+Some information is displayed on screen, outside of the inventory and containers.
+
+- `/rn hud`: opens the editor. Drag an element to move it, scroll over it to resize it.
+
 ## Configuration
 
 Configuration is done through an in-game command:
