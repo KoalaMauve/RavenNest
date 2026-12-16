@@ -76,9 +76,9 @@
   "ravennest.config.trinket_sell_highlight.color.description": "Set the background color of your trinkets in the sell screens.",
   "ravennest.config.group.defense_total": "Total Defense",
   "ravennest.feature.defense_total": "Total Defense",
-  "ravennest.feature.defense_total.description": "Show on the HUD the total defense of your armor and of your 4 accessory slots. Move it with /rn hud.",
+  "ravennest.feature.defense_total.description": "Show on the HUD the total defense of your armor and of your 4 accessory slots. \nMove it with §e§l/rn hud§r.",
   "ravennest.config.defense_total.color": "Text Color",
   "ravennest.config.defense_total.color.description": "Set the color of the total defense text.",
   "ravennest.feature.bow_charge": "Bow Charge Bar",
-  "ravennest.feature.bow_charge.description": "While holding a bow, show on the HUD how far it is drawn, instead of the attack indicator. Move it with /rn hud."
+  "ravennest.feature.bow_charge.description": "While holding a bow, show on the HUD how far it is drawn, instead of the attack indicator, to help you maximize your Ranged Attack Damage. \nMove it with §e§l/rn hud§r."
 }
