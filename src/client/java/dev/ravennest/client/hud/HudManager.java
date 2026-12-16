@@ -35,9 +35,14 @@ public final class HudManager {
 		WIDGETS.add(widget);
 	}
 
-	// on the right of the screen, one below the other in the order of registration
+	// against the right edge, one below the other in the order of registration, with a gap of one element
+	// height. The first two are centered vertically
 	static HudPlacement stackedPlacement(HudWidget widget) {
-		return new HudPlacement(0.99F, 0.3F + 0.05F * Math.max(0, WIDGETS.indexOf(widget)));
+		Minecraft client = Minecraft.getInstance();
+		int screenHeight = client.getWindow().getGuiScaledHeight();
+		int height = widget.height(client.font);
+		int y = (screenHeight - 3 * height) / 2 + 2 * height * Math.max(0, WIDGETS.indexOf(widget));
+		return new HudPlacement(1.0F, y / (float) (screenHeight - height));
 	}
 
 	// every visible element, the last one is drawn on top

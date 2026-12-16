@@ -12,10 +12,16 @@ public interface KeyedHudWidget extends HudWidget {
 		return HudManager.stackedPlacement(this);
 	}
 
+	// the default one is not saved, so that it follows the size of the screen
 	@Override
 	default HudPlacement placement() {
-		return RavenNestConfig.HANDLER.instance().hudPlacements
-			.computeIfAbsent(id(), key -> defaultPlacement());
+		HudPlacement saved = RavenNestConfig.HANDLER.instance().hudPlacements.get(id());
+		return saved != null ? saved : defaultPlacement();
+	}
+
+	@Override
+	default void savePlacement(HudPlacement placement) {
+		RavenNestConfig.HANDLER.instance().hudPlacements.put(id(), placement);
 	}
 
 	@Override

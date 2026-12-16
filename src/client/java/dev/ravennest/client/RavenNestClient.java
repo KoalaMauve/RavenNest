@@ -58,8 +58,8 @@ public class RavenNestClient implements ClientModInitializer {
 		FeatureRegistry.applyInitialStates();
 		HudManager.init();
 		HudManager.register(new DefenseTotalWidget());
-		HudManager.register(new BowChargeWidget());
 		HudManager.register(new CrownTotalWidget());
+		HudManager.register(new BowChargeWidget());
 
 		ClientCommandRegistrationCallback.EVENT.register(RavenNestCommand::register);
 	}

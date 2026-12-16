@@ -55,14 +55,13 @@ public final class DefenseTotalFeature implements Feature {
 		return total > 0;
 	}
 
-	// "<icon> 123.4", the color only applies to the number, not to the icon
+	// "<icon>123.4", the color only applies to the number, not to the icon
 	public Component getText(int color) {
 		String value = BigDecimal.valueOf(total).setScale(1, RoundingMode.HALF_UP).stripTrailingZeros().toPlainString();
 		// without any item to copy the style from (HUD editor), the icon is drawn with the default one
 		Style style = iconStyle == null ? Style.EMPTY : iconStyle;
 		return Component.empty()
 			.append(DefenseAnalyzer.icon(style))
-			.append(" ")
 			.append(Component.literal(value).withColor(color));
 	}
 

@@ -9,8 +9,11 @@ public interface HudWidget {
 		return true;
 	}
 
-	// saved position and scale, modified by the editor
+	// saved position and scale, or the default ones
 	HudPlacement placement();
+
+	// called by the editor after it modified the placement
+	void savePlacement(HudPlacement placement);
 
 	void resetPlacement();
 

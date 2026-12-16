@@ -120,6 +120,8 @@ public class HudEditorScreen extends HudScreenBase {
 			HudPlacement placement = widget.placement();
 			placement.scale = Math.clamp(
 				placement.scale + (float) Math.signum(vertical) * SCALE_STEP, MIN_SCALE, MAX_SCALE);
+			// saved first: moveTo reads it again to get the new size
+			widget.savePlacement(placement);
 			// keeps the top left corner in place
 			moveTo(widget, bounds.x(), bounds.y());
 		});
@@ -159,6 +161,7 @@ public class HudEditorScreen extends HudScreenBase {
 		HudPlacement placement = widget.placement();
 		placement.x = fraction(x, width - bounds.width());
 		placement.y = fraction(y, height - bounds.height());
+		widget.savePlacement(placement);
 	}
 
 	private static float fraction(double position, int freeSpace) {
