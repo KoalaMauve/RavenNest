@@ -11,6 +11,7 @@ import dev.isxander.yacl3.api.controller.ColorControllerBuilder;
 import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
 import dev.ravennest.client.feature.Feature;
 import dev.ravennest.client.feature.FeatureRegistry;
+import dev.ravennest.client.feature.bowcharge.BowChargeFeature;
 import dev.ravennest.client.feature.chestoutline.ChestOutlineFeature;
 import dev.ravennest.client.feature.crafting.CraftingHighlightFeature;
 import dev.ravennest.client.feature.defense.DefenseTotalFeature;
@@ -43,11 +44,16 @@ public final class RavenNestConfigScreen {
 		ConfigCategory.Builder general = ConfigCategory.createBuilder()
 			.name(Component.translatable("ravennest.config.category.general"));
 
+		ConfigCategory.Builder hud = ConfigCategory.createBuilder()
+			.name(Component.translatable("ravennest.config.category.hud"))
+			.tooltip(Component.translatable("ravennest.config.category.hud.description"));
+
 		ConfigCategory.Builder outlines = ConfigCategory.createBuilder()
 			.name(Component.translatable("ravennest.config.category.outlines"));
 
 		ConfigCategory.Builder elusive = ConfigCategory.createBuilder()
-			.name(Component.translatable("ravennest.config.category.elusive_mobs"));
+			.name(Component.translatable("ravennest.config.category.elusive_mobs"))
+			.tooltip(Component.translatable("ravennest.config.category.elusive_mobs.description"));
 
 		OptionGroup.Builder features =OptionGroup.createBuilder()
 			.name(Component.translatable("ravennest.config.group.features"));
@@ -267,23 +273,23 @@ public final class RavenNestConfigScreen {
 			}
 
 			if (feature == DefenseTotalFeature.INSTANCE) {
-				general.group(colorGroup(feature, "defense_total",
+				hud.group(colorGroup(feature, "defense_total",
 					RavenNestConfig.DEFAULT_DEFENSE_TOTAL_COLOR,
 					() -> RavenNestConfig.HANDLER.instance().defenseTotalColor,
 					rgb -> RavenNestConfig.HANDLER.instance().defenseTotalColor = rgb));
 				continue;
 			}
 
+			if (feature == BowChargeFeature.INSTANCE) {
+				hud.group(OptionGroup.createBuilder()
+					.name(Component.translatable("ravennest.config.group.bow_charge"))
+					.option(toggleOption(feature))
+					.build());
+				continue;
+			}
+
 			hasGeneralFeatures = true;
-			features.option(Option.<Boolean>createBuilder()
-				.name(Component.translatable(feature.getNameKey()))
-				.description(OptionDescription.of(Component.translatable(feature.getDescriptionKey())))
-				.binding(
-					feature.isEnabledByDefault(),
-					() -> FeatureRegistry.isEnabled(feature),
-					enabled -> FeatureRegistry.setEnabled(feature, enabled))
-				.controller(TickBoxControllerBuilder::create)
-				.build());
+			features.option(toggleOption(feature));
 		}
 
 		if (hasGeneralFeatures) {
@@ -293,6 +299,7 @@ public final class RavenNestConfigScreen {
 		return YetAnotherConfigLib.createBuilder()
 			.title(Component.translatable("ravennest.config.title"))
 			.category(general.build())
+			.category(hud.build())
 			.category(outlines.build())
 			.category(elusive.build())
 			.save(RavenNestConfig.HANDLER::save)
@@ -303,15 +310,7 @@ public final class RavenNestConfigScreen {
 	// the toggle of a feature, its color and its other options
 	private static OptionGroup colorGroup(Feature feature, String key, int defaultColor,
 		IntSupplier color, IntConsumer setColor, Option<?>... extraOptions) {
-		Option<Boolean> featureOption = Option.<Boolean>createBuilder()
-			.name(Component.translatable(feature.getNameKey()))
-			.description(OptionDescription.of(Component.translatable(feature.getDescriptionKey())))
-			.binding(
-				feature.isEnabledByDefault(),
-				() -> FeatureRegistry.isEnabled(feature),
-				enabled -> FeatureRegistry.setEnabled(feature, enabled))
-			.controller(TickBoxControllerBuilder::create)
-			.build();
+		Option<Boolean> featureOption = toggleOption(feature);
 
 		Option<Color> colorOption = Option.<Color>createBuilder()
 			.name(Component.translatable("ravennest.config." + key + ".color"))
@@ -341,6 +340,18 @@ public final class RavenNestConfigScreen {
 			group.option(extraOption);
 		}
 		return group.build();
+	}
+
+	private static Option<Boolean> toggleOption(Feature feature) {
+		return Option.<Boolean>createBuilder()
+			.name(Component.translatable(feature.getNameKey()))
+			.description(OptionDescription.of(Component.translatable(feature.getDescriptionKey())))
+			.binding(
+				feature.isEnabledByDefault(),
+				() -> FeatureRegistry.isEnabled(feature),
+				enabled -> FeatureRegistry.setEnabled(feature, enabled))
+			.controller(TickBoxControllerBuilder::create)
+			.build();
 	}
 
 	// whether an outline feature also applies to the objects already open
