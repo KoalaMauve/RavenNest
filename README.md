@@ -5,26 +5,37 @@ It adds information and visual overlays directly into the game's interface to ma
 
 The mod requires the [Hypixel Mod API](https://modrinth.com/mod/hypixel-mod-api) mod. It is compatible with [ModMenu](https://modrinth.com/mod/modmenu), but it's not required.
 ## Features
+**`/rn`** open the config screen.
+**`/rn hud`** (or `/rn gui`) opens the HUD editor: drag to move, scroll to resize.
 
-- **Item rarity background**: displays a background color behind items based on their rarity, in the hotbar and/or the inventory (toggleable separately).
-- **Sell price overlay**: displays an item's sell price directly on its slot.
-- **Trinket Outline**: outlines the trinkets on the ground (glowing effect, customisable color), never through walls.
-- **Mimic Outline**: outlines the bottle mimics (red by default, customisable color), never through walls. Chest mimics are not outlined by this feature.
-- **Spike Outline**: outlines the bone spikes of the skeleton warrior (red by default, customisable color), never through walls.
-- **Chest Outline**: outlines normal and silver chests (yellow by default, customisable color), never through walls. Chest mimics looking like them are outlined the same way. Opened chests are skipped unless enabled.
-- **Lootbag Outline**: outlines the lootbags (white by default, customisable color), never through walls. Opened lootbags are skipped unless enabled.
-- **Trinket Sell Highlight**: highlights the trinkets of your inventory in the sell screens (pink by default, customisable color).
-- **Mute Weapon Sounds In Hub**: mutes the weapon swing sounds in the hub, except in the Training Grounds. Disabled by default.
+### HUD
 
-Each feature can be enabled or disabled independently. They only act while you are in Ravengard.
+- **Total Defense**: defense of your armor and 4 accessory slots.
+- **Total Crowns**: sell value of your inventory.
+- **Weapon Charge Bar**: bow draw or staff/orb reload, replacing the attack indicator.
 
-## HUD
+### Inventory
 
-Some information is displayed on screen, outside of the inventory and containers.
+- **Item Rarity Background**: rarity color behind items, in the hotbar and/or inventory.
+- **Sell Price Overlay**: sell price on each slot.
+- **Trinket Sell Highlight**: highlights your trinkets in sell screens.
 
-- **Total Defense**: the defense of your armor and of your 4 accessory slots (top left of the inventory), percentage bonuses included (green by default, customisable color).
-- **Bow Charge Bar**: shown while holding a bow, in place of the vanilla attack indicator. It fills up as you draw it and turns red once fully drawn.
-- `/rn hud`: opens the editor. Drag an element to move it, scroll over it to resize it.
+### Outlines
+
+Never through walls.
+
+- **Trinkets**
+- **Bottle Mimics**
+- **Skeleton Warrior Bone Spikes**
+- **Chests**: normal, silver and their mimics. Opened ones are skipped by default.
+- **Lootbags**: opened ones are skipped by default.
+- **Elusive Mobs** (rare mobs that run away): **Mini Gold Mimics** and **Nuggins**.
+
+### Quality of Life
+
+- **Mute Weapon Sounds In Hub**: except in the Training Grounds. Disabled by default.
+
+Each feature can be toggled and only acts in Ravengard. Colors are customisable.
 
 ## Configuration
 
