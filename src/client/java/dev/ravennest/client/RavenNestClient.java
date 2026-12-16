@@ -10,6 +10,8 @@ import dev.ravennest.client.feature.bowcharge.BowChargeFeature;
 import dev.ravennest.client.feature.bowcharge.BowChargeWidget;
 import dev.ravennest.client.feature.chestoutline.ChestOutlineFeature;
 import dev.ravennest.client.feature.crafting.CraftingHighlightFeature;
+import dev.ravennest.client.feature.crowntotal.CrownTotalFeature;
+import dev.ravennest.client.feature.crowntotal.CrownTotalWidget;
 import dev.ravennest.client.feature.defense.DefenseTotalFeature;
 import dev.ravennest.client.feature.defense.DefenseTotalWidget;
 import dev.ravennest.client.feature.lootbagoutline.LootbagOutlineFeature;
@@ -52,10 +54,12 @@ public class RavenNestClient implements ClientModInitializer {
 		FeatureRegistry.register(DefenseTotalFeature.INSTANCE);
 		FeatureRegistry.register(BowChargeFeature.INSTANCE);
 		FeatureRegistry.register(WeaponSoundMuteFeature.INSTANCE);
+		FeatureRegistry.register(CrownTotalFeature.INSTANCE);
 		FeatureRegistry.applyInitialStates();
 		HudManager.init();
 		HudManager.register(new DefenseTotalWidget());
 		HudManager.register(new BowChargeWidget());
+		HudManager.register(new CrownTotalWidget());
 
 		ClientCommandRegistrationCallback.EVENT.register(RavenNestCommand::register);
 	}

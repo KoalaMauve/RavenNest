@@ -14,6 +14,7 @@ import dev.ravennest.client.feature.FeatureRegistry;
 import dev.ravennest.client.feature.bowcharge.BowChargeFeature;
 import dev.ravennest.client.feature.chestoutline.ChestOutlineFeature;
 import dev.ravennest.client.feature.crafting.CraftingHighlightFeature;
+import dev.ravennest.client.feature.crowntotal.CrownTotalFeature;
 import dev.ravennest.client.feature.defense.DefenseTotalFeature;
 import dev.ravennest.client.feature.lootbagoutline.LootbagOutlineFeature;
 import dev.ravennest.client.feature.mimicoutline.MimicOutlineFeature;
@@ -277,6 +278,14 @@ public final class RavenNestConfigScreen {
 					RavenNestConfig.DEFAULT_DEFENSE_TOTAL_COLOR,
 					() -> RavenNestConfig.HANDLER.instance().defenseTotalColor,
 					rgb -> RavenNestConfig.HANDLER.instance().defenseTotalColor = rgb));
+				continue;
+			}
+
+			if (feature == CrownTotalFeature.INSTANCE) {
+				hud.group(colorGroup(feature, "crown_total",
+					RavenNestConfig.DEFAULT_CROWN_TOTAL_COLOR,
+					() -> RavenNestConfig.HANDLER.instance().crownTotalColor,
+					rgb -> RavenNestConfig.HANDLER.instance().crownTotalColor = rgb));
 				continue;
 			}
 

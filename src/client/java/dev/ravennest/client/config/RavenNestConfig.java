@@ -49,6 +49,8 @@ public class RavenNestConfig {
 	// the green chat color of Minecraft
 	public static final int DEFAULT_DEFENSE_TOTAL_COLOR = 0x55FF55;
 
+	public static final int DEFAULT_CROWN_TOTAL_COLOR = 0xFFFFFF;
+
 	@SerialEntry
 	public Map<String, Boolean> featureStates = new LinkedHashMap<>();
 
@@ -117,6 +119,9 @@ public class RavenNestConfig {
 
 	@SerialEntry
 	public int defenseTotalColor = DEFAULT_DEFENSE_TOTAL_COLOR;
+
+	@SerialEntry
+	public int crownTotalColor = DEFAULT_CROWN_TOTAL_COLOR;
 
 	// position and scale of the HUD elements moved by the player, by id
 	@SerialEntry
