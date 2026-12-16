@@ -80,5 +80,7 @@
   "ravennest.config.defense_total.color": "Text Color",
   "ravennest.config.defense_total.color.description": "Set the color of the total defense text.",
   "ravennest.feature.bow_charge": "Bow Charge Bar",
-  "ravennest.feature.bow_charge.description": "While holding a bow, show on the HUD how far it is drawn, instead of the attack indicator, to help you maximize your Ranged Attack Damage. \nMove it with §e§l/rn hud§r."
+  "ravennest.feature.bow_charge.description": "While holding a bow, show on the HUD how far it is drawn, instead of the attack indicator, to help you maximize your Ranged Attack Damage. \nMove it with §e§l/rn hud§r.",
+  "ravennest.feature.hub_weapon_sound_mute": "Mute Weapon Sounds In Hub",
+  "ravennest.feature.hub_weapon_sound_mute.description": "Mute the weapon swing sounds in the hub, except in the Training Grounds."
 }

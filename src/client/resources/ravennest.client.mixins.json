@@ -7,7 +7,8 @@
 		"GuiMixin",
 		"AttackIndicatorMixin",
 		"ItemDisplayRendererMixin",
-		"ItemFeatureRendererMixin"
+		"ItemFeatureRendererMixin",
+		"SoundPacketMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

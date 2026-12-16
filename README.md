@@ -14,6 +14,7 @@ The mod requires the [Hypixel Mod API](https://modrinth.com/mod/hypixel-mod-api)
 - **Chest Outline**: outlines normal and silver chests (yellow by default, customisable color), never through walls. Chest mimics looking like them are outlined the same way. Opened chests are skipped unless enabled.
 - **Lootbag Outline**: outlines the lootbags (white by default, customisable color), never through walls. Opened lootbags are skipped unless enabled.
 - **Trinket Sell Highlight**: highlights the trinkets of your inventory in the sell screens (pink by default, customisable color).
+- **Mute Weapon Sounds In Hub**: mutes the weapon swing sounds in the hub, except in the Training Grounds. Disabled by default.
 
 Each feature can be enabled or disabled independently. They only act while you are in Ravengard.
 

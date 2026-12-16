@@ -21,8 +21,10 @@ import dev.ravennest.client.feature.sellprice.ItemSellPriceFeature;
 import dev.ravennest.client.feature.spikeoutline.SpikeOutlineFeature;
 import dev.ravennest.client.feature.trinketoutline.TrinketOutlineFeature;
 import dev.ravennest.client.feature.trinketsell.TrinketSellHighlightFeature;
+import dev.ravennest.client.feature.weaponsound.WeaponSoundMuteFeature;
 import dev.ravennest.client.hud.HudManager;
 import dev.ravennest.client.location.RavengardDetector;
+import dev.ravennest.client.location.SidebarWatcher;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.minecraft.resources.Identifier;
@@ -35,6 +37,7 @@ public class RavenNestClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		RavenNestConfig.HANDLER.load();
 		RavengardDetector.init();
+		SidebarWatcher.init();
 		FeatureRegistry.register(ItemRarityFeature.INSTANCE);
 		FeatureRegistry.register(ItemSellPriceFeature.INSTANCE);
 		FeatureRegistry.register(TrinketOutlineFeature.INSTANCE);
@@ -48,6 +51,7 @@ public class RavenNestClient implements ClientModInitializer {
 		FeatureRegistry.register(TrinketSellHighlightFeature.INSTANCE);
 		FeatureRegistry.register(DefenseTotalFeature.INSTANCE);
 		FeatureRegistry.register(BowChargeFeature.INSTANCE);
+		FeatureRegistry.register(WeaponSoundMuteFeature.INSTANCE);
 		FeatureRegistry.applyInitialStates();
 		HudManager.init();
 		HudManager.register(new DefenseTotalWidget());
