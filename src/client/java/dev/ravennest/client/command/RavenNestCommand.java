@@ -22,6 +22,8 @@ public class RavenNestCommand {
 			.then(ClientCommands.literal("config")
 				.executes(ctx -> openConfigScreen()))
 			.then(ClientCommands.literal("hud")
+				.executes(ctx -> openHudEditor()))
+			.then(ClientCommands.literal("gui")
 				.executes(ctx -> openHudEditor()));
 	}
 
