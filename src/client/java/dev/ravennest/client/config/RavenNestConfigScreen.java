@@ -11,7 +11,8 @@ import dev.isxander.yacl3.api.controller.ColorControllerBuilder;
 import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
 import dev.ravennest.client.feature.Feature;
 import dev.ravennest.client.feature.FeatureRegistry;
-import dev.ravennest.client.feature.bowcharge.BowChargeFeature;
+import dev.ravennest.client.feature.weaponcharge.BowChargeFeature;
+import dev.ravennest.client.feature.weaponcharge.MagicReloadFeature;
 import dev.ravennest.client.feature.chestoutline.ChestOutlineFeature;
 import dev.ravennest.client.feature.crafting.CraftingHighlightFeature;
 import dev.ravennest.client.feature.crowntotal.CrownTotalFeature;
@@ -289,10 +290,16 @@ public final class RavenNestConfigScreen {
 				continue;
 			}
 
+			// in the group of the bow, they share the same bar
+			if (feature == MagicReloadFeature.INSTANCE) {
+				continue;
+			}
+
 			if (feature == BowChargeFeature.INSTANCE) {
 				hud.group(OptionGroup.createBuilder()
 					.name(Component.translatable("ravennest.config.group.bow_charge"))
 					.option(toggleOption(feature))
+					.option(toggleOption(MagicReloadFeature.INSTANCE))
 					.build());
 				continue;
 			}

@@ -1,4 +1,4 @@
-package dev.ravennest.client.feature.bowcharge;
+package dev.ravennest.client.feature.weaponcharge;
 
 import dev.ravennest.client.feature.Feature;
 import dev.ravennest.client.feature.FeatureRegistry;
@@ -6,7 +6,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.item.Items;
 
-// charge of the held bow, drawn by BowChargeWidget
+// charge of the held bow, drawn by WeaponChargeWidget
 public final class BowChargeFeature implements Feature {
 	public static final BowChargeFeature INSTANCE = new BowChargeFeature();
 

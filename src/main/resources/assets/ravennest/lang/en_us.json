@@ -10,7 +10,7 @@
   "ravennest.config.category.elusive_mobs": "Elusive Mobs",
   "ravennest.config.category.elusive_mobs.description": "Highlight elusive mobs: rare mobs that run away from you.",
   "ravennest.config.group.features": "Features",
-  "ravennest.config.group.bow_charge": "Bow Charge Bar",
+  "ravennest.config.group.bow_charge": "Weapon Charge Bar",
   "ravennest.config.group.item_rarity": "Item Rarity",
   "ravennest.config.group.item_sell_price": "Item Sell Price",
   "ravennest.config.no_features": "No features registered yet.",
@@ -90,6 +90,8 @@
   "ravennest.config.crown_total.color.description": "Set the color of the total crowns number. The crown stays yellow.",
   "ravennest.feature.bow_charge": "Bow Charge Bar",
   "ravennest.feature.bow_charge.description": "While holding a bow, show on the HUD how far it is drawn, instead of the attack indicator, to help you maximize your Ranged Attack Damage. \nMove it with §e§l/rn hud§r.",
+  "ravennest.feature.magic_weapon_reload": "Magic Weapon Reload Bar",
+  "ravennest.feature.magic_weapon_reload.description": "While holding a staff or orb, show on the HUD how far it has reloaded, instead of the attack indicator. The reload is shared by all staves and orbs. \nMove it with §e§l/rn hud§r.",
   "ravennest.feature.hub_weapon_sound_mute": "Mute Weapon Sounds In Hub",
   "ravennest.feature.hub_weapon_sound_mute.description": "Mute the weapon swing sounds in the hub, except in the Training Grounds."
 }
