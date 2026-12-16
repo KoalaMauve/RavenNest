@@ -29,8 +29,8 @@ public final class BowChargeWidget implements KeyedHudWidget {
 	private static final int BAR_WIDTH = 30;
 	private static final int BAR_HEIGHT = 1;
 
-	// the vanilla attack indicator ends 13 pixels below the center of the screen
-	private static final int DEFAULT_OFFSET_Y = 15;
+	// where the vanilla attack indicator is, below the center of the screen
+	private static final int DEFAULT_OFFSET_Y = 9;
 
 	private static final int BACKGROUND_COLOR = 0xFF808080;
 	private static final int CHARGE_COLOR = 0xFFFFFFFF;
@@ -41,7 +41,7 @@ public final class BowChargeWidget implements KeyedHudWidget {
 		return "bow_charge";
 	}
 
-	// just below the attack indicator. The placement is a fraction of the free space, computed for the current
+	// in place of the attack indicator, hidden while holding a bow. The placement is a fraction of the free space, computed for the current
 	// screen height
 	@Override
 	public HudPlacement defaultPlacement() {
@@ -53,12 +53,9 @@ public final class BowChargeWidget implements KeyedHudWidget {
 	// only with a bow in hand, except in the editor to be able to place it
 	@Override
 	public boolean isVisible() {
-		if (!FeatureRegistry.isEnabled(BowChargeFeature.INSTANCE)) {
-			return false;
-		}
-		Minecraft client = Minecraft.getInstance();
-		return client.gui.screen() instanceof HudEditorScreen
-			|| client.player != null && client.player.isHolding(Items.BOW);
+		BowChargeFeature feature = BowChargeFeature.INSTANCE;
+		return FeatureRegistry.isEnabled(feature)
+			&& (feature.isHoldingBow() || Minecraft.getInstance().gui.screen() instanceof HudEditorScreen);
 	}
 
 	@Override

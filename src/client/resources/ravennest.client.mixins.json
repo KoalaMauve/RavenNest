@@ -5,6 +5,7 @@
 	"client": [
 		"SlotMixin",
 		"GuiMixin",
+		"AttackIndicatorMixin",
 		"ItemDisplayRendererMixin",
 		"ItemFeatureRendererMixin"
 	],
