@@ -35,6 +35,11 @@ public final class HudManager {
 		WIDGETS.add(widget);
 	}
 
+	// on the right of the screen, one below the other in the order of registration
+	static HudPlacement stackedPlacement(HudWidget widget) {
+		return new HudPlacement(0.99F, 0.3F + 0.05F * Math.max(0, WIDGETS.indexOf(widget)));
+	}
+
 	// every visible element, the last one is drawn on top
 	public static List<HudWidget> enabledWidgets() {
 		List<HudWidget> widgets = new ArrayList<>();

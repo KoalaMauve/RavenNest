@@ -8,7 +8,9 @@ public interface KeyedHudWidget extends HudWidget {
 	String id();
 
 	// a new object on each call, the editor modifies it
-	HudPlacement defaultPlacement();
+	default HudPlacement defaultPlacement() {
+		return HudManager.stackedPlacement(this);
+	}
 
 	@Override
 	default HudPlacement placement() {

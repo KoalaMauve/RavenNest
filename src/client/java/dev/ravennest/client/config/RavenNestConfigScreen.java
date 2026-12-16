@@ -13,6 +13,7 @@ import dev.ravennest.client.feature.Feature;
 import dev.ravennest.client.feature.FeatureRegistry;
 import dev.ravennest.client.feature.chestoutline.ChestOutlineFeature;
 import dev.ravennest.client.feature.crafting.CraftingHighlightFeature;
+import dev.ravennest.client.feature.defense.DefenseTotalFeature;
 import dev.ravennest.client.feature.lootbagoutline.LootbagOutlineFeature;
 import dev.ravennest.client.feature.mimicoutline.MimicOutlineFeature;
 import dev.ravennest.client.feature.minigoldmimicoutline.MiniGoldMimicOutlineFeature;
@@ -262,6 +263,14 @@ public final class RavenNestConfigScreen {
 					RavenNestConfig.DEFAULT_TRINKET_SELL_HIGHLIGHT_COLOR,
 					() -> RavenNestConfig.HANDLER.instance().trinketSellHighlightColor,
 					rgb -> RavenNestConfig.HANDLER.instance().trinketSellHighlightColor = rgb));
+				continue;
+			}
+
+			if (feature == DefenseTotalFeature.INSTANCE) {
+				general.group(colorGroup(feature, "defense_total",
+					RavenNestConfig.DEFAULT_DEFENSE_TOTAL_COLOR,
+					() -> RavenNestConfig.HANDLER.instance().defenseTotalColor,
+					rgb -> RavenNestConfig.HANDLER.instance().defenseTotalColor = rgb));
 				continue;
 			}
 

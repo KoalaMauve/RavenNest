@@ -5,16 +5,11 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 import java.util.function.Supplier;
 
-// a text of the HUD, defined by the mod. x and y are the default position
-public record HudText(String id, Supplier<String> content, float x, float y) implements KeyedHudWidget {
+// a text of the HUD, defined by the mod
+public record HudText(String id, Supplier<String> content) implements KeyedHudWidget {
 	@Override
 	public boolean isVisible() {
 		return true;
-	}
-
-	@Override
-	public HudPlacement defaultPlacement() {
-		return new HudPlacement(x, y);
 	}
 
 	@Override

@@ -21,6 +21,7 @@ Each feature can be enabled or disabled independently. They only act while you a
 
 Some information is displayed on screen, outside of the inventory and containers.
 
+- **Total Defense**: the defense of your armor and of your 4 accessory slots (top left of the inventory), percentage bonuses included (green by default, customisable color).
 - `/rn hud`: opens the editor. Drag an element to move it, scroll over it to resize it.
 
 ## Configuration

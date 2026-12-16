@@ -73,5 +73,10 @@
   "ravennest.feature.trinket_sell_highlight": "Trinket Sell Highlight",
   "ravennest.feature.trinket_sell_highlight.description": "In the sell screens, highlight the trinkets in your inventory.",
   "ravennest.config.trinket_sell_highlight.color": "Trinket Background",
-  "ravennest.config.trinket_sell_highlight.color.description": "Set the background color of your trinkets in the sell screens."
+  "ravennest.config.trinket_sell_highlight.color.description": "Set the background color of your trinkets in the sell screens.",
+  "ravennest.config.group.defense_total": "Total Defense",
+  "ravennest.feature.defense_total": "Total Defense",
+  "ravennest.feature.defense_total.description": "Show on the HUD the total defense of your armor and of your 4 accessory slots. Move it with /rn hud.",
+  "ravennest.config.defense_total.color": "Text Color",
+  "ravennest.config.defense_total.color.description": "Set the color of the total defense text."
 }
