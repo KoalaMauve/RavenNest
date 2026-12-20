@@ -14,12 +14,13 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemLore;
 
-// recharge of the staves and orbs after a shot, started by a right click. It is shared by all of them, none can
+// recharge of the staves, orbs and tomes after a shot, started by a right click. It is shared by all of them, none can
 // shoot until it is over, and keeps running while none is held
 public final class WeaponRecharge {
 	private static final String NAMESPACE = "hypixel_ravengard";
 	private static final String STAFF_PATH = "item/weapons/staves/";
 	private static final String ORB_PATH = "item/weapons/orbs/";
+	private static final String TOME_PATH = "item/weapons/spellbooks/";
 
 	// "<icon>0.8 Ranged Attack Speed", in shots per second
 	private static final Pattern ATTACK_SPEED = Pattern.compile("(\\d+(?:\\.\\d+)?)\\s*Ranged Attack Speed");
@@ -48,10 +49,11 @@ public final class WeaponRecharge {
 	public static boolean isRechargeWeapon(ItemStack stack) {
 		Identifier model = stack.get(DataComponents.ITEM_MODEL);
 		return model != null && model.getNamespace().equals(NAMESPACE)
-			&& (model.getPath().startsWith(STAFF_PATH) || model.getPath().startsWith(ORB_PATH));
+			&& (model.getPath().startsWith(STAFF_PATH) || model.getPath().startsWith(ORB_PATH)
+				|| model.getPath().startsWith(TOME_PATH));
 	}
 
-	// the staff or orb held, the main hand first, or an empty stack
+	// the staff, orb or tome held, the main hand first, or an empty stack
 	static ItemStack heldWeapon(LocalPlayer player) {
 		for (InteractionHand hand : InteractionHand.values()) {
 			ItemStack stack = player.getItemInHand(hand);

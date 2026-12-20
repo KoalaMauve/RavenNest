@@ -91,7 +91,7 @@
   "ravennest.feature.bow_charge": "Bow Charge Bar",
   "ravennest.feature.bow_charge.description": "While holding a bow, show on the HUD how far it is drawn, instead of the attack indicator, to help you maximize your Ranged Attack Damage. \nMove it with §e§l/rn hud§r.",
   "ravennest.feature.magic_weapon_reload": "Magic Weapon Reload Bar",
-  "ravennest.feature.magic_weapon_reload.description": "While holding a staff or orb, show on the HUD how far it has reloaded, instead of the attack indicator. The reload is shared by all staves and orbs. \nMove it with §e§l/rn hud§r.",
+  "ravennest.feature.magic_weapon_reload.description": "While holding a staff, orb or tome, show on the HUD how far it has reloaded, instead of the attack indicator. The reload is shared by all staves, orbs and tomes. \nMove it with §e§l/rn hud§r.",
   "ravennest.feature.hub_weapon_sound_mute": "Mute Weapon Sounds In Hub",
   "ravennest.feature.hub_weapon_sound_mute.description": "Mute the weapon swing sounds in the hub, except in the Training Grounds."
 }

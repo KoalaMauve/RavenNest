@@ -54,7 +54,7 @@ public final class WeaponChargeWidget implements KeyedHudWidget {
 		return new HudPlacement(0.5F, y);
 	}
 
-	// only with a bow, staff or orb in hand, except in the editor to be able to place it
+	// only with a bow, staff, orb or tome in hand, except in the editor to be able to place it
 	@Override
 	public boolean isVisible() {
 		if (Minecraft.getInstance().gui.screen() instanceof HudEditorScreen) {

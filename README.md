@@ -12,7 +12,7 @@ The mod requires the [Hypixel Mod API](https://modrinth.com/mod/hypixel-mod-api)
 
 - **Total Defense**: defense of your armor and 4 accessory slots.
 - **Total Crowns**: sell value of your inventory.
-- **Weapon Charge Bar**: bow draw or staff/orb reload, replacing the attack indicator.
+- **Weapon Charge Bar**: bow draw or staff/orb/tome reload, replacing the attack indicator.
 
 ### Inventory
 
