@@ -3,7 +3,8 @@
 RavenNest is an "helper" mod for the **Ravenguard** gamemode on Hypixel. 
 It adds information and visual overlays directly into the game's interface to make farming and sorting items easier.
 
-<img alt="Modrinth Downloads" src="https://img.shields.io/modrinth/dt/iZlXGnlc?label=Modrinth%20downloads">
+<img alt="Modrinth Downloads" src="https://img.shields.io/modrinth/dt/iZlXGnlc?logo=modrinth"> <img alt="GitHub Downloads" src="https://img.shields.io/github/downloads/KoalaMauve/ravennest/total?logo=Github">
+
 
 ## Features
 **`/rn`** open the config screen.
