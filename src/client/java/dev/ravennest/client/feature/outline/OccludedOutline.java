@@ -44,6 +44,8 @@ public final class OccludedOutline {
 	// the vanilla outline shader, plus a test against the depth of the world
 	public static final Identifier SHADER = RavenNestClient.id("core/occluded_outline");
 	public static final Identifier PIPELINE_ID = RavenNestClient.id("pipeline/occluded_outline");
+	// the same with a depth test, for Lunar Client versions whose outline pass has the depth of the world attached
+	public static final Identifier LUNAR_PIPELINE_ID = RavenNestClient.id("pipeline/occluded_outline_lunar");
 	public static final Identifier WORLD_DEPTH_ID = RavenNestClient.id("world_depth");
 
 	private static final Function<Identifier, RenderType> RENDER_TYPE = Util.memoize(OutlineRenderType::create);
