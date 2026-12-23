@@ -15,6 +15,7 @@ import dev.ravennest.client.feature.crowntotal.CrownTotalFeature;
 import dev.ravennest.client.feature.crowntotal.CrownTotalWidget;
 import dev.ravennest.client.feature.defense.DefenseTotalFeature;
 import dev.ravennest.client.feature.defense.DefenseTotalWidget;
+import dev.ravennest.client.feature.hideeffects.HideEffectsFeature;
 import dev.ravennest.client.feature.lootbagoutline.LootbagOutlineFeature;
 import dev.ravennest.client.feature.mimicoutline.MimicOutlineFeature;
 import dev.ravennest.client.feature.minigoldmimicoutline.MiniGoldMimicOutlineFeature;
@@ -55,6 +56,7 @@ public class RavenNestClient implements ClientModInitializer {
 		FeatureRegistry.register(TrinketSellHighlightFeature.INSTANCE);
 		FeatureRegistry.register(DefenseTotalFeature.INSTANCE);
 		FeatureRegistry.register(WeaponSoundMuteFeature.INSTANCE);
+		FeatureRegistry.register(HideEffectsFeature.INSTANCE);
 		FeatureRegistry.register(CrownTotalFeature.INSTANCE);
 		FeatureRegistry.register(BowChargeFeature.INSTANCE);
 		FeatureRegistry.register(MagicReloadFeature.INSTANCE);

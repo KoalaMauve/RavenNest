@@ -9,7 +9,8 @@
 		"EntityGlowingMixin",
 		"ItemDisplayRendererMixin",
 		"ItemFeatureRendererMixin",
-		"SoundPacketMixin"
+		"SoundPacketMixin",
+		"HideEffectsMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

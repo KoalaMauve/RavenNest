@@ -36,6 +36,7 @@ Never through walls.
 ### Quality of Life
 
 - **Mute Weapon Sounds In Hub**: except in the Training Grounds. Disabled by default.
+- **Hide Potion Effects**: from the HUD, the inventory and Lunar Client. 
 
 Each feature can be toggled and only acts in Ravengard. Colors are customisable.
 
