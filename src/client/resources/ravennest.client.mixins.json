@@ -6,6 +6,7 @@
 		"SlotMixin",
 		"GuiMixin",
 		"AttackIndicatorMixin",
+		"EntityGlowingMixin",
 		"ItemDisplayRendererMixin",
 		"ItemFeatureRendererMixin",
 		"SoundPacketMixin"

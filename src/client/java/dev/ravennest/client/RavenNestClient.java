@@ -28,6 +28,7 @@ import dev.ravennest.client.feature.weaponsound.WeaponSoundMuteFeature;
 import dev.ravennest.client.hud.HudManager;
 import dev.ravennest.client.location.RavengardDetector;
 import dev.ravennest.client.location.SidebarWatcher;
+import dev.ravennest.client.utils.LunarClient;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.minecraft.resources.Identifier;
@@ -64,6 +65,10 @@ public class RavenNestClient implements ClientModInitializer {
 		HudManager.register(new WeaponChargeWidget());
 
 		ClientCommandRegistrationCallback.EVENT.register(RavenNestCommand::register);
+
+		if (LunarClient.isRunning()) {
+			LOGGER.info("Lunar Client detected, outlined displays count as glowing");
+		}
 	}
 
 	public static Identifier id(String path) {
