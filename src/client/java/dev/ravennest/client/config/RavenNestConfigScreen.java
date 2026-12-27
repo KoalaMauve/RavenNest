@@ -206,7 +206,7 @@ public final class RavenNestConfigScreen {
 			}
 
 			if (feature == ChestOutlineFeature.INSTANCE) {
-				Option<Boolean> openedOption = openedOption(feature, "chest_outline",
+				Option<Boolean> openedOption = subOption(feature, "chest_outline.opened",
 					() -> RavenNestConfig.HANDLER.instance().chestOutlineOpened,
 					enabled -> RavenNestConfig.HANDLER.instance().chestOutlineOpened = enabled);
 
@@ -219,7 +219,7 @@ public final class RavenNestConfigScreen {
 			}
 
 			if (feature == LootbagOutlineFeature.INSTANCE) {
-				Option<Boolean> openedOption = openedOption(feature, "lootbag_outline",
+				Option<Boolean> openedOption = subOption(feature, "lootbag_outline.opened",
 					() -> RavenNestConfig.HANDLER.instance().lootbagOutlineOpened,
 					enabled -> RavenNestConfig.HANDLER.instance().lootbagOutlineOpened = enabled);
 
@@ -232,10 +232,15 @@ public final class RavenNestConfigScreen {
 			}
 
 			if (feature == DoorHitboxFeature.INSTANCE) {
+				Option<Boolean> solidOption = subOption(feature, "door_hitbox.solid",
+					() -> RavenNestConfig.HANDLER.instance().doorHitboxSolid,
+					enabled -> RavenNestConfig.HANDLER.instance().doorHitboxSolid = enabled);
+
 				outlines.group(colorGroup(feature, "door_hitbox",
 					RavenNestConfig.DEFAULT_DOOR_HITBOX_COLOR,
 					() -> RavenNestConfig.HANDLER.instance().doorHitboxOutlineColor,
-					rgb -> RavenNestConfig.HANDLER.instance().doorHitboxOutlineColor = rgb));
+					rgb -> RavenNestConfig.HANDLER.instance().doorHitboxOutlineColor = rgb,
+					solidOption));
 				continue;
 			}
 
@@ -379,13 +384,13 @@ public final class RavenNestConfigScreen {
 			.build();
 	}
 
-	// whether an outline feature also applies to the objects already open
-	private static Option<Boolean> openedOption(Feature feature, String key,
-		BooleanSupplier opened, Consumer<Boolean> setOpened) {
+	// a tick box refining a feature
+	private static Option<Boolean> subOption(Feature feature, String key,
+		BooleanSupplier value, Consumer<Boolean> setValue) {
 		return Option.<Boolean>createBuilder()
-			.name(Component.translatable("ravennest.config." + key + ".opened"))
-			.description(OptionDescription.of(Component.translatable("ravennest.config." + key + ".opened.description")))
-			.binding(false, opened::getAsBoolean, setOpened)
+			.name(Component.translatable("ravennest.config." + key))
+			.description(OptionDescription.of(Component.translatable("ravennest.config." + key + ".description")))
+			.binding(false, value::getAsBoolean, setValue)
 			.available(FeatureRegistry.isEnabled(feature))
 			.controller(TickBoxControllerBuilder::create)
 			.build();

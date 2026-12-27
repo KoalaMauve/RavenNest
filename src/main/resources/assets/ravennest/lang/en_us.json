@@ -57,6 +57,8 @@
   "ravennest.config.group.door_hitbox": "Door Hitboxes",
   "ravennest.feature.door_hitbox": "Door Hitboxes",
   "ravennest.feature.door_hitbox.description": "Show the invisible area around open doors that stops projectiles.",
+  "ravennest.config.door_hitbox.solid": "Solid Fill",
+  "ravennest.config.door_hitbox.solid.description": "Also fill the door hitboxes with a see-through color.",
   "ravennest.config.door_hitbox.color": "Outline Color",
   "ravennest.config.door_hitbox.color.description": "Set the color of the door hitboxes.",
   "ravennest.config.group.chest_outline": "Chest Outline",

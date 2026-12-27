@@ -117,6 +117,9 @@ public class RavenNestConfig {
 	public int doorHitboxOutlineColor = DEFAULT_DOOR_HITBOX_COLOR;
 
 	@SerialEntry
+	public boolean doorHitboxSolid = false;
+
+	@SerialEntry
 	public int craftingNotCraftableColor = DEFAULT_NOT_CRAFTABLE_COLOR;
 
 	@SerialEntry
