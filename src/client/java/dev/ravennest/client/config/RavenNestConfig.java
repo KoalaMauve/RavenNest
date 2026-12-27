@@ -136,6 +136,9 @@ public class RavenNestConfig {
 	public boolean lootbagHitboxSolid = false;
 
 	@SerialEntry
+	public boolean projectileHitboxAlwaysShow = false;
+
+	@SerialEntry
 	public int craftingNotCraftableColor = DEFAULT_NOT_CRAFTABLE_COLOR;
 
 	@SerialEntry

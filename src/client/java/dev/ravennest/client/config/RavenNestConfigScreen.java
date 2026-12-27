@@ -59,6 +59,17 @@ public final class RavenNestConfigScreen {
 		ConfigCategory.Builder projectiles = ConfigCategory.createBuilder()
 			.name(Component.translatable("ravennest.config.category.projectile_hitboxes"));
 
+		// shared by all the hitboxes, so at the head of their tab
+		projectiles.option(Option.<Boolean>createBuilder()
+			.name(Component.translatable("ravennest.config.projectile_hitboxes.always_show"))
+			.description(OptionDescription.of(Component.translatable("ravennest.config.projectile_hitboxes.always_show.description")))
+			.binding(
+				false,
+				() -> RavenNestConfig.HANDLER.instance().projectileHitboxAlwaysShow,
+				enabled -> RavenNestConfig.HANDLER.instance().projectileHitboxAlwaysShow = enabled)
+			.controller(TickBoxControllerBuilder::create)
+			.build());
+
 		ConfigCategory.Builder elusive = ConfigCategory.createBuilder()
 			.name(Component.translatable("ravennest.config.category.elusive_mobs"))
 			.tooltip(Component.translatable("ravennest.config.category.elusive_mobs.description"));

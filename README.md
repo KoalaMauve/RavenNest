@@ -33,6 +33,7 @@ It adds information and visual overlays directly into the game's interface to ma
 
 ### Projectiles Hitboxes
 Make visible Hitboxes bigger than their models that may block projectiles. Outline or see-through fill.
+Shown only while holding a bow, staff, orb or tome, unless **Always Show** is on.
 
 - **Door Hitboxes**: the invisible area around open doors that stops arrows.
 - **Spike Hitboxes**: the hitbox of the Skeleton Warrior bone spikes.
