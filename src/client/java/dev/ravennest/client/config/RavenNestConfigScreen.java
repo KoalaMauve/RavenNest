@@ -17,6 +17,7 @@ import dev.ravennest.client.feature.chestoutline.ChestOutlineFeature;
 import dev.ravennest.client.feature.crafting.CraftingHighlightFeature;
 import dev.ravennest.client.feature.crowntotal.CrownTotalFeature;
 import dev.ravennest.client.feature.defense.DefenseTotalFeature;
+import dev.ravennest.client.feature.doorhitbox.DoorHitboxFeature;
 import dev.ravennest.client.feature.lootbagoutline.LootbagOutlineFeature;
 import dev.ravennest.client.feature.mimicoutline.MimicOutlineFeature;
 import dev.ravennest.client.feature.minigoldmimicoutline.MiniGoldMimicOutlineFeature;
@@ -227,6 +228,14 @@ public final class RavenNestConfigScreen {
 					() -> RavenNestConfig.HANDLER.instance().lootbagOutlineColor,
 					rgb -> RavenNestConfig.HANDLER.instance().lootbagOutlineColor = rgb,
 					openedOption));
+				continue;
+			}
+
+			if (feature == DoorHitboxFeature.INSTANCE) {
+				outlines.group(colorGroup(feature, "door_hitbox",
+					RavenNestConfig.DEFAULT_DOOR_HITBOX_COLOR,
+					() -> RavenNestConfig.HANDLER.instance().doorHitboxOutlineColor,
+					rgb -> RavenNestConfig.HANDLER.instance().doorHitboxOutlineColor = rgb));
 				continue;
 			}
 

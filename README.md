@@ -24,13 +24,12 @@ It adds information and visual overlays directly into the game's interface to ma
 
 ### Outlines
 
-Never through walls.
-
 - **Trinkets**
 - **Bottle Mimics**
 - **Skeleton Warrior Bone Spikes**
 - **Chests**: normal, silver and their mimics. Opened ones are skipped by default.
 - **Lootbags**: opened ones are skipped by default.
+- **Door Hitboxes**: the invisible area around doors that stops arrows. Disabled by default.
 - **Elusive Mobs** (rare mobs that run away): **Mini Gold Mimics** and **Nuggins**.
 
 ### Quality of Life
