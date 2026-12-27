@@ -55,6 +55,9 @@ public final class RavenNestConfigScreen {
 		ConfigCategory.Builder outlines = ConfigCategory.createBuilder()
 			.name(Component.translatable("ravennest.config.category.outlines"));
 
+		ConfigCategory.Builder projectiles = ConfigCategory.createBuilder()
+			.name(Component.translatable("ravennest.config.category.projectile_hitboxes"));
+
 		ConfigCategory.Builder elusive = ConfigCategory.createBuilder()
 			.name(Component.translatable("ravennest.config.category.elusive_mobs"))
 			.tooltip(Component.translatable("ravennest.config.category.elusive_mobs.description"));
@@ -237,7 +240,7 @@ public final class RavenNestConfigScreen {
 					() -> RavenNestConfig.HANDLER.instance().doorHitboxSolid,
 					enabled -> RavenNestConfig.HANDLER.instance().doorHitboxSolid = enabled);
 
-				outlines.group(colorGroup(feature, "door_hitbox",
+				projectiles.group(colorGroup(feature, "door_hitbox",
 					RavenNestConfig.DEFAULT_DOOR_HITBOX_COLOR,
 					() -> RavenNestConfig.HANDLER.instance().doorHitboxOutlineColor,
 					rgb -> RavenNestConfig.HANDLER.instance().doorHitboxOutlineColor = rgb,
@@ -250,7 +253,7 @@ public final class RavenNestConfigScreen {
 					() -> RavenNestConfig.HANDLER.instance().spikeHitboxSolid,
 					enabled -> RavenNestConfig.HANDLER.instance().spikeHitboxSolid = enabled);
 
-				outlines.group(colorGroup(feature, "spike_hitbox",
+				projectiles.group(colorGroup(feature, "spike_hitbox",
 					RavenNestConfig.DEFAULT_SPIKE_HITBOX_COLOR,
 					() -> RavenNestConfig.HANDLER.instance().spikeHitboxColor,
 					rgb -> RavenNestConfig.HANDLER.instance().spikeHitboxColor = rgb,
@@ -345,6 +348,7 @@ public final class RavenNestConfigScreen {
 			.category(general.build())
 			.category(hud.build())
 			.category(outlines.build())
+			.category(projectiles.build())
 			.category(elusive.build())
 			.save(RavenNestConfig.HANDLER::save)
 			.build()

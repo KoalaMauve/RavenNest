@@ -27,11 +27,16 @@ It adds information and visual overlays directly into the game's interface to ma
 - **Trinkets**
 - **Bottle Mimics**
 - **Skeleton Warrior Bone Spikes**
-- **Spike Hitboxes**: the hitbox of those spikes. Disabled by default.
 - **Chests**: normal, silver and their mimics. Opened ones are skipped by default.
 - **Lootbags**: opened ones are skipped by default.
-- **Door Hitboxes**: the invisible area around open doors that stops arrows. Disabled by default.
 - **Elusive Mobs** (rare mobs that run away): **Mini Gold Mimics** and **Nuggins**.
+
+### Projectiles Hitboxes
+
+Never through walls. Outline or see-through fill. Disabled by default.
+
+- **Door Hitboxes**: the invisible area around open doors that stops arrows.
+- **Spike Hitboxes**: the hitbox of the Skeleton Warrior bone spikes.
 
 ### Quality of Life
 

@@ -7,6 +7,7 @@
   "ravennest.config.category.hud": "HUD / GUI Elements",
   "ravennest.config.category.hud.description": "Elements added to your screen.\nMove and resize them with §e§l/rn hud§r or §e§l/rn gui§r.",
   "ravennest.config.category.outlines": "Outlines",
+  "ravennest.config.category.projectile_hitboxes": "Projectiles Hitboxes",
   "ravennest.config.category.elusive_mobs": "Elusive Mobs",
   "ravennest.config.category.elusive_mobs.description": "Highlight elusive mobs: rare mobs that run away from you.",
   "ravennest.config.group.features": "Miscellaneous",
