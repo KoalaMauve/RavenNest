@@ -56,7 +56,7 @@
   "ravennest.config.spike_outline.color.description": "Set the color of the spike outline.",
   "ravennest.config.group.door_hitbox": "Door Hitboxes",
   "ravennest.feature.door_hitbox": "Door Hitboxes",
-  "ravennest.feature.door_hitbox.description": "Show the invisible area around doors that stops projectiles.",
+  "ravennest.feature.door_hitbox.description": "Show the invisible area around open doors that stops projectiles.",
   "ravennest.config.door_hitbox.color": "Outline Color",
   "ravennest.config.door_hitbox.color.description": "Set the color of the door hitboxes.",
   "ravennest.config.group.chest_outline": "Chest Outline",

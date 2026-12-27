@@ -18,8 +18,9 @@ import net.minecraft.world.entity.Display;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Interaction;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
+import net.minecraft.world.level.block.Blocks;
 
-// shows the area around the doors that stops arrows, given by their tall interaction entities
+// shows the area around the open doors that stops arrows, given by their tall interaction entities
 public final class DoorHitboxFeature implements Feature {
 	public static final DoorHitboxFeature INSTANCE = new DoorHitboxFeature();
 
@@ -93,11 +94,16 @@ public final class DoorHitboxFeature implements Feature {
 		GizmoStyle style = GizmoStyle.stroke(0xFF000000 | RavenNestConfig.HANDLER.instance().doorHitboxOutlineColor);
 		for (Entity entity : level.entitiesForRendering()) {
 			if (entity instanceof Interaction interaction && interaction.getBbHeight() >= INTERACTION_HEIGHT
-				&& nearby.stream().anyMatch(door -> isNextTo(interaction, door))) {
+				&& !isClosed(interaction) && nearby.stream().anyMatch(door -> isNextTo(interaction, door))) {
 				// arrows stop before reaching the interaction: the game widens the targets of projectiles
 				Gizmos.cuboid(interaction.getBoundingBox().inflate(ProjectileUtil.DEFAULT_ENTITY_HIT_RESULT_MARGIN), style);
 			}
 		}
+	}
+
+	// a closed door is filled with barrier blocks where its interactions stand, opening it removes them
+	private boolean isClosed(Interaction interaction) {
+		return level.getBlockState(interaction.blockPosition()).is(Blocks.BARRIER);
 	}
 
 	private static boolean isNextTo(Interaction interaction, BlockPos door) {

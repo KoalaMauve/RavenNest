@@ -41,7 +41,7 @@ public class RavenNestConfig {
 
 	public static final int DEFAULT_LOOTBAG_OUTLINE_COLOR = 0xFFFFFF;
 
-	public static final int DEFAULT_DOOR_HITBOX_COLOR = 0xFFE000;
+	public static final int DEFAULT_DOOR_HITBOX_COLOR = 0xFF0000;
 
 	public static final int DEFAULT_NOT_CRAFTABLE_COLOR = 0xE03131;
 
