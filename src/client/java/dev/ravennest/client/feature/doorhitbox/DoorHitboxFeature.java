@@ -18,17 +18,19 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Interaction;
 import net.minecraft.world.level.block.Blocks;
 
-// shows the area around the open doors that stops arrows, given by their tall interaction entities
+// shows the area around the open doors that stops arrows, given by their interaction entities
 public final class DoorHitboxFeature implements Feature {
 	public static final DoorHitboxFeature INSTANCE = new DoorHitboxFeature();
 
 	private static final String NAMESPACE = "hypixel_ravengard";
 	private static final String DOOR_PATH = "item/gameplay/doors/";
 
-	// how far from a door its interaction can be, and its minimum height: chests and trinkets have smaller ones
+	// how far from a door its interaction can be
 	private static final double INTERACTION_DISTANCE = 1.5;
 	private static final double INTERACTION_HEIGHT_DIFFERENCE = 2.0;
-	private static final float INTERACTION_HEIGHT = 2.0F;
+	private static final float INTERACTION_WIDTH = 1.05F;
+	private static final float INTERACTION_HEIGHT = 3.0F;
+	private static final float SIZE_TOLERANCE = 0.01F;
 	// only the doors this close to the player are drawn
 	private static final double DRAW_DISTANCE = 32.0;
 
@@ -91,12 +93,19 @@ public final class DoorHitboxFeature implements Feature {
 	private void drawHitboxes(Set<BlockPos> nearby) {
 		RavenNestConfig config = RavenNestConfig.HANDLER.instance();
 		for (Entity entity : level.entitiesForRendering()) {
-			if (entity instanceof Interaction interaction && interaction.getBbHeight() >= INTERACTION_HEIGHT
+			if (entity instanceof Interaction interaction && isDoorInteraction(interaction)
 				&& !isClosed(interaction) && nearby.stream().anyMatch(door -> isNextTo(interaction, door))) {
 				// with the margin: arrows stop before reaching the interaction
 				HitboxRenderer.draw(interaction, config.doorHitboxOutlineColor, config.doorHitboxSolid);
 			}
 		}
+	}
+
+	// mobs walking through a door have interactions too: theirs ride another entity and have another size
+	private static boolean isDoorInteraction(Interaction interaction) {
+		return !interaction.isPassenger()
+			&& Math.abs(interaction.getBbWidth() - INTERACTION_WIDTH) < SIZE_TOLERANCE
+			&& Math.abs(interaction.getBbHeight() - INTERACTION_HEIGHT) < SIZE_TOLERANCE;
 	}
 
 	// a closed door is filled with barrier blocks where its interactions stand, opening it removes them
