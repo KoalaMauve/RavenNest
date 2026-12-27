@@ -18,6 +18,7 @@ import dev.ravennest.client.feature.crafting.CraftingHighlightFeature;
 import dev.ravennest.client.feature.crowntotal.CrownTotalFeature;
 import dev.ravennest.client.feature.defense.DefenseTotalFeature;
 import dev.ravennest.client.feature.doorhitbox.DoorHitboxFeature;
+import dev.ravennest.client.feature.lootbaghitbox.LootbagHitboxFeature;
 import dev.ravennest.client.feature.lootbagoutline.LootbagOutlineFeature;
 import dev.ravennest.client.feature.mimicoutline.MimicOutlineFeature;
 import dev.ravennest.client.feature.minigoldmimicoutline.MiniGoldMimicOutlineFeature;
@@ -257,6 +258,19 @@ public final class RavenNestConfigScreen {
 					RavenNestConfig.DEFAULT_SPIKE_HITBOX_COLOR,
 					() -> RavenNestConfig.HANDLER.instance().spikeHitboxColor,
 					rgb -> RavenNestConfig.HANDLER.instance().spikeHitboxColor = rgb,
+					solidOption));
+				continue;
+			}
+
+			if (feature == LootbagHitboxFeature.INSTANCE) {
+				Option<Boolean> solidOption = subOption(feature, "lootbag_hitbox.solid",
+					() -> RavenNestConfig.HANDLER.instance().lootbagHitboxSolid,
+					enabled -> RavenNestConfig.HANDLER.instance().lootbagHitboxSolid = enabled);
+
+				projectiles.group(colorGroup(feature, "lootbag_hitbox",
+					RavenNestConfig.DEFAULT_LOOTBAG_HITBOX_COLOR,
+					() -> RavenNestConfig.HANDLER.instance().lootbagHitboxColor,
+					rgb -> RavenNestConfig.HANDLER.instance().lootbagHitboxColor = rgb,
 					solidOption));
 				continue;
 			}

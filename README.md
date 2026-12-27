@@ -32,11 +32,11 @@ It adds information and visual overlays directly into the game's interface to ma
 - **Elusive Mobs** (rare mobs that run away): **Mini Gold Mimics** and **Nuggins**.
 
 ### Projectiles Hitboxes
-
-Never through walls. Outline or see-through fill. Disabled by default.
+Make visible Hitboxes bigger than their models that may block projectiles. Outline or see-through fill.
 
 - **Door Hitboxes**: the invisible area around open doors that stops arrows.
 - **Spike Hitboxes**: the hitbox of the Skeleton Warrior bone spikes.
+- **Lootbag Hitboxes**: the hitbox of the lootbags.
 
 ### Quality of Life
 

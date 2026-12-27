@@ -17,6 +17,7 @@ import dev.ravennest.client.feature.defense.DefenseTotalFeature;
 import dev.ravennest.client.feature.defense.DefenseTotalWidget;
 import dev.ravennest.client.feature.doorhitbox.DoorHitboxFeature;
 import dev.ravennest.client.feature.hideeffects.HideEffectsFeature;
+import dev.ravennest.client.feature.lootbaghitbox.LootbagHitboxFeature;
 import dev.ravennest.client.feature.lootbagoutline.LootbagOutlineFeature;
 import dev.ravennest.client.feature.mimicoutline.MimicOutlineFeature;
 import dev.ravennest.client.feature.minigoldmimicoutline.MiniGoldMimicOutlineFeature;
@@ -53,6 +54,7 @@ public class RavenNestClient implements ClientModInitializer {
 		FeatureRegistry.register(NugginsOutlineFeature.INSTANCE);
 		FeatureRegistry.register(SpikeOutlineFeature.INSTANCE);
 		FeatureRegistry.register(SpikeHitboxFeature.INSTANCE);
+		FeatureRegistry.register(LootbagHitboxFeature.INSTANCE);
 		FeatureRegistry.register(CraftingHighlightFeature.INSTANCE);
 		FeatureRegistry.register(ChestOutlineFeature.INSTANCE);
 		FeatureRegistry.register(LootbagOutlineFeature.INSTANCE);
