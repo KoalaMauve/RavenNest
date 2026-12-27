@@ -22,6 +22,7 @@ import dev.ravennest.client.feature.lootbagoutline.LootbagOutlineFeature;
 import dev.ravennest.client.feature.mimicoutline.MimicOutlineFeature;
 import dev.ravennest.client.feature.minigoldmimicoutline.MiniGoldMimicOutlineFeature;
 import dev.ravennest.client.feature.nugginsoutline.NugginsOutlineFeature;
+import dev.ravennest.client.feature.spikehitbox.SpikeHitboxFeature;
 import dev.ravennest.client.feature.spikeoutline.SpikeOutlineFeature;
 import dev.ravennest.client.feature.rarity.ItemRarity;
 import dev.ravennest.client.feature.rarity.ItemRarityFeature;
@@ -240,6 +241,19 @@ public final class RavenNestConfigScreen {
 					RavenNestConfig.DEFAULT_DOOR_HITBOX_COLOR,
 					() -> RavenNestConfig.HANDLER.instance().doorHitboxOutlineColor,
 					rgb -> RavenNestConfig.HANDLER.instance().doorHitboxOutlineColor = rgb,
+					solidOption));
+				continue;
+			}
+
+			if (feature == SpikeHitboxFeature.INSTANCE) {
+				Option<Boolean> solidOption = subOption(feature, "spike_hitbox.solid",
+					() -> RavenNestConfig.HANDLER.instance().spikeHitboxSolid,
+					enabled -> RavenNestConfig.HANDLER.instance().spikeHitboxSolid = enabled);
+
+				outlines.group(colorGroup(feature, "spike_hitbox",
+					RavenNestConfig.DEFAULT_SPIKE_HITBOX_COLOR,
+					() -> RavenNestConfig.HANDLER.instance().spikeHitboxColor,
+					rgb -> RavenNestConfig.HANDLER.instance().spikeHitboxColor = rgb,
 					solidOption));
 				continue;
 			}

@@ -6,18 +6,16 @@ import java.util.Set;
 import dev.ravennest.client.config.RavenNestConfig;
 import dev.ravennest.client.feature.Feature;
 import dev.ravennest.client.feature.FeatureRegistry;
+import dev.ravennest.client.render.HitboxRenderer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.gizmos.GizmoStyle;
-import net.minecraft.gizmos.Gizmos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Display;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Interaction;
-import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.level.block.Blocks;
 
 // shows the area around the open doors that stops arrows, given by their tall interaction entities
@@ -33,9 +31,6 @@ public final class DoorHitboxFeature implements Feature {
 	private static final float INTERACTION_HEIGHT = 2.0F;
 	// only the doors this close to the player are drawn
 	private static final double DRAW_DISTANCE = 32.0;
-
-	// see-through, so what stands behind a filled hitbox stays visible
-	private static final int FILL_ALPHA = 0x59000000;
 
 	// positions of the doors seen in the current level, kept in case opening a door removes its display
 	private final Set<BlockPos> doors = new HashSet<>();
@@ -94,23 +89,14 @@ public final class DoorHitboxFeature implements Feature {
 	}
 
 	private void drawHitboxes(Set<BlockPos> nearby) {
-		GizmoStyle style = style();
+		RavenNestConfig config = RavenNestConfig.HANDLER.instance();
 		for (Entity entity : level.entitiesForRendering()) {
 			if (entity instanceof Interaction interaction && interaction.getBbHeight() >= INTERACTION_HEIGHT
 				&& !isClosed(interaction) && nearby.stream().anyMatch(door -> isNextTo(interaction, door))) {
-				// arrows stop before reaching the interaction: the game widens the targets of projectiles
-				Gizmos.cuboid(interaction.getBoundingBox().inflate(ProjectileUtil.DEFAULT_ENTITY_HIT_RESULT_MARGIN), style);
+				// with the margin: arrows stop before reaching the interaction
+				HitboxRenderer.draw(interaction, config.doorHitboxOutlineColor, config.doorHitboxSolid);
 			}
 		}
-	}
-
-	private static GizmoStyle style() {
-		RavenNestConfig config = RavenNestConfig.HANDLER.instance();
-		GizmoStyle outline = GizmoStyle.stroke(0xFF000000 | config.doorHitboxOutlineColor);
-		if (!config.doorHitboxSolid) {
-			return outline;
-		}
-		return GizmoStyle.strokeAndFill(outline.stroke(), outline.strokeWidth(), FILL_ALPHA | config.doorHitboxOutlineColor);
 	}
 
 	// a closed door is filled with barrier blocks where its interactions stand, opening it removes them

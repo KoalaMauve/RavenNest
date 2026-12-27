@@ -43,6 +43,8 @@ public class RavenNestConfig {
 
 	public static final int DEFAULT_DOOR_HITBOX_COLOR = 0xFF0000;
 
+	public static final int DEFAULT_SPIKE_HITBOX_COLOR = 0xFF0000;
+
 	public static final int DEFAULT_NOT_CRAFTABLE_COLOR = 0xE03131;
 
 	// the light purple (pink) chat color of Minecraft
@@ -118,6 +120,12 @@ public class RavenNestConfig {
 
 	@SerialEntry
 	public boolean doorHitboxSolid = false;
+
+	@SerialEntry
+	public int spikeHitboxColor = DEFAULT_SPIKE_HITBOX_COLOR;
+
+	@SerialEntry
+	public boolean spikeHitboxSolid = false;
 
 	@SerialEntry
 	public int craftingNotCraftableColor = DEFAULT_NOT_CRAFTABLE_COLOR;
