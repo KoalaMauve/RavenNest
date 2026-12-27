@@ -57,7 +57,8 @@ public final class RavenNestConfigScreen {
 			.name(Component.translatable("ravennest.config.category.outlines"));
 
 		ConfigCategory.Builder projectiles = ConfigCategory.createBuilder()
-			.name(Component.translatable("ravennest.config.category.projectile_hitboxes"));
+			.name(Component.translatable("ravennest.config.category.projectile_hitboxes"))
+			.tooltip(Component.translatable("ravennest.config.category.projectile_hitboxes.description"));
 
 		// shared by all the hitboxes, so at the head of their tab
 		projectiles.option(Option.<Boolean>createBuilder()
