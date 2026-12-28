@@ -23,7 +23,7 @@ public final class CraftingHighlight {
 
 	// the background color of the slot, if it is highlighted
 	public static OptionalInt colorFor(Slot slot) {
-		// the player inventory keeps its rarity background
+		// the player inventory is never highlighted
 		boolean highlighted = CraftingHighlightFeature.isActive() && !(slot.container instanceof Inventory)
 			&& isNotCraftable(slot.getItem()) && isCraftingMenuOpen();
 		return highlighted

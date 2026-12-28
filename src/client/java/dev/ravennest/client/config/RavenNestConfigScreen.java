@@ -25,8 +25,6 @@ import dev.ravennest.client.feature.minigoldmimicoutline.MiniGoldMimicOutlineFea
 import dev.ravennest.client.feature.nugginsoutline.NugginsOutlineFeature;
 import dev.ravennest.client.feature.spikehitbox.SpikeHitboxFeature;
 import dev.ravennest.client.feature.spikeoutline.SpikeOutlineFeature;
-import dev.ravennest.client.feature.rarity.ItemRarity;
-import dev.ravennest.client.feature.rarity.ItemRarityFeature;
 import dev.ravennest.client.feature.sellprice.ItemSellPriceFeature;
 import dev.ravennest.client.feature.trinketoutline.TrinketOutlineFeature;
 import dev.ravennest.client.feature.trinketsell.TrinketSellHighlightFeature;
@@ -84,55 +82,6 @@ public final class RavenNestConfigScreen {
 		}
 
 		for (Feature feature : FeatureRegistry.getAll()) {
-			if (feature == ItemRarityFeature.INSTANCE) {
-				Option<Boolean> itemRarityOption = Option.<Boolean>createBuilder()
-					.name(Component.translatable(feature.getNameKey()))
-					.description(OptionDescription.of(Component.translatable(feature.getDescriptionKey())))
-					.binding(
-						feature.isEnabledByDefault(),
-						() -> FeatureRegistry.isEnabled(feature),
-						enabled -> FeatureRegistry.setEnabled(feature, enabled))
-					.controller(TickBoxControllerBuilder::create)
-					.build();
-
-				List<Option<Color>> colorOptions = new ArrayList<>();
-
-				for (ItemRarity rarity : ItemRarity.values()) {
-					Option<Color> colorOption = Option.<Color>createBuilder()
-						.name(Component.translatable(rarity.getNameKey()))
-						.description(OptionDescription.of(Component.translatable("ravennest.config.item_rarity.color.description", Component.translatable(rarity.getNameKey()))))
-						.binding(
-							new Color(rarity.getDefaultRgb()),
-							() -> new Color(rarity.getRgb()),
-							color -> setRarityColor(rarity, color.getRGB() & 0xFFFFFF))
-						.available(itemRarityOption.pendingValue())
-						.controller(option -> ColorControllerBuilder.create(option).allowAlpha(false))
-						.build();
-
-					colorOptions.add(colorOption);
-				}
-
-				itemRarityOption.addEventListener((option, event) -> {
-					if (event == OptionEventListener.Event.STATE_CHANGE) {
-
-						for (Option<Color> colorOption : colorOptions) {
-							colorOption.setAvailable(option.pendingValue());
-						}
-					}
-				});
-
-				OptionGroup.Builder itemRarityGroup = OptionGroup.createBuilder()
-					.name(Component.translatable("ravennest.config.group.item_rarity"))
-					.option(itemRarityOption);
-
-				for (Option<Color> colorOption : colorOptions) {
-					itemRarityGroup.option(colorOption);
-				}
-
-				general.group(itemRarityGroup.build());
-				continue;
-			}
-
 			if (feature == ItemSellPriceFeature.INSTANCE) {
 				Option<Boolean> itemSellPriceOption = Option.<Boolean>createBuilder()
 					.name(Component.translatable(feature.getNameKey()))
@@ -440,14 +389,4 @@ public final class RavenNestConfigScreen {
 			.build();
 	}
 
-	private static void setRarityColor(ItemRarity rarity, int rgb) {
-		switch (rarity) {
-			case COMMON -> RavenNestConfig.HANDLER.instance().itemRarityCommonColor = rgb;
-			case UNCOMMON -> RavenNestConfig.HANDLER.instance().itemRarityUncommonColor = rgb;
-			case RARE -> RavenNestConfig.HANDLER.instance().itemRarityRareColor = rgb;
-			case EPIC -> RavenNestConfig.HANDLER.instance().itemRarityEpicColor = rgb;
-			case LEGENDARY -> RavenNestConfig.HANDLER.instance().itemRarityLegendaryColor = rgb;
-			case MYTHIC -> RavenNestConfig.HANDLER.instance().itemRarityMythicColor = rgb;
-		}
-	}
 }

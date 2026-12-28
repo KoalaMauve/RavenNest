@@ -18,7 +18,6 @@ It adds information and visual overlays directly into the game's interface to ma
 
 ### Inventory
 
-- **Item Rarity Background**: rarity color behind items, in the hotbar and/or inventory.
 - **Sell Price Overlay**: sell price on each slot.
 - **Trinket Sell Highlight**: highlights your trinkets in sell screens.
 

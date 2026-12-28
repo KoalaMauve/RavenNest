@@ -1,7 +1,5 @@
 package dev.ravennest.client.mixin;
 
-import dev.ravennest.client.feature.rarity.ItemRarityBackgroundRenderer;
-import dev.ravennest.client.feature.rarity.ItemRarityFeature;
 import dev.ravennest.client.feature.sellprice.ItemSellPriceRenderer;
 import dev.ravennest.client.render.SlotHighlightRenderer;
 import net.minecraft.client.gui.Font;
@@ -18,13 +16,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(AbstractContainerScreen.class)
 public abstract class SlotMixin {
 	@Inject(method = "extractSlot", at = @At("HEAD"))
-	private void ravennest$renderRarityBackground(GuiGraphicsExtractor guiGraphics, Slot slot, int mouseX, int mouseY, CallbackInfo ci) {
-		if (!SlotHighlightRenderer.render(guiGraphics, slot.x, slot.y, slot) && ItemRarityFeature.isActive()) {
-			ItemRarityBackgroundRenderer.render(guiGraphics, slot);
-		}
+	private void ravennest$renderHighlightBackground(GuiGraphicsExtractor guiGraphics, Slot slot, int mouseX, int mouseY, CallbackInfo ci) {
+		SlotHighlightRenderer.render(guiGraphics, slot.x, slot.y, slot);
 	}
 
-	// render the item without the rarity layer of the resource pack when the background is replaced
+	// render the item without the rarity layer of the resource pack when the slot is highlighted
 	@Redirect(
 		method = "extractSlot",
 		at = @At(

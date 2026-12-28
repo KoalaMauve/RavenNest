@@ -7,7 +7,9 @@ import com.mojang.serialization.JsonOps;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentSerialization;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.ItemLore;
 
 import java.util.Optional;
@@ -19,11 +21,14 @@ import java.util.regex.Pattern;
 public final class ItemSellPriceAnalyzer {
 	private static final Pattern NUMERIC_TEXT = Pattern.compile("\\d[\\d,.]*");
 
+	// the menu buttons and icons use models under this path
+	private static final String UI_MODELS = "hypixel_ravengard:ui/";
+
 	private ItemSellPriceAnalyzer() {
 	}
 
 	public static Optional<String> analyze(ItemStack stack) {
-		if (stack.isEmpty()) {
+		if (stack.isEmpty() || !isRealItem(stack)) {
 			return Optional.empty();
 		}
 
@@ -48,6 +53,17 @@ public final class ItemSellPriceAnalyzer {
 		}
 
 		return Optional.empty();
+	}
+
+	// menu buttons (ex: sell button) also have a price in their lore
+	private static boolean isRealItem(ItemStack stack) {
+		Identifier model = stack.get(DataComponents.ITEM_MODEL);
+		if (model != null && model.toString().startsWith(UI_MODELS)) {
+			return false;
+		}
+
+		CustomData customData = stack.get(DataComponents.CUSTOM_DATA);
+		return customData != null && customData.copyTag().contains("uuid");
 	}
 
 	private static Optional<String> extractFromLastLoreLineJson(Component line) {
