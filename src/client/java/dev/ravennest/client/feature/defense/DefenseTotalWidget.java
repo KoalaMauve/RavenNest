@@ -10,6 +10,9 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 
 public final class DefenseTotalWidget implements KeyedHudWidget {
+	private static final long BLINK_FROM_NANOS = 2_000_000_000L;
+	private static final long BLINK_HALF_PERIOD_NANOS = 250_000_000L;
+
 	@Override
 	public String id() {
 		return "defense_total";
@@ -35,7 +38,16 @@ public final class DefenseTotalWidget implements KeyedHudWidget {
 
 	@Override
 	public void render(GuiGraphicsExtractor guiGraphics, Font font) {
-		guiGraphics.text(font, text(), 0, 0, 0xFFFFFFFF, true);
+		if (!isBlinkedOff()) {
+			guiGraphics.text(font, text(), 0, 0, 0xFFFFFFFF, true);
+		}
+	}
+
+	// blinks at the end of an ability buff. Only the drawing is skipped, the size stays the same
+	private static boolean isBlinkedOff() {
+		DefenseBuff.Active buff = DefenseBuff.current();
+		return buff != null && buff.remainingNanos() < BLINK_FROM_NANOS
+			&& (buff.remainingNanos() / BLINK_HALF_PERIOD_NANOS) % 2 == 0;
 	}
 
 	private static Component text() {

@@ -129,6 +129,15 @@ public class RavenNestConfig {
 	public int defenseTotalColor = DEFAULT_DEFENSE_TOTAL_COLOR;
 
 	@SerialEntry
+	public boolean defenseSentinelBuff = true;
+
+	@SerialEntry
+	public boolean defenseOverchargeBuff = true;
+
+	@SerialEntry
+	public boolean defenseBuffTimer = true;
+
+	@SerialEntry
 	public int crownTotalColor = DEFAULT_CROWN_TOTAL_COLOR;
 
 	// position and scale of the HUD elements moved by the player, by id

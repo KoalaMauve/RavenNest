@@ -13,6 +13,7 @@ import dev.ravennest.client.feature.chestoutline.ChestOutlineFeature;
 import dev.ravennest.client.feature.crafting.CraftingHighlightFeature;
 import dev.ravennest.client.feature.crowntotal.CrownTotalFeature;
 import dev.ravennest.client.feature.crowntotal.CrownTotalWidget;
+import dev.ravennest.client.feature.defense.DefenseBuff;
 import dev.ravennest.client.feature.defense.DefenseTotalFeature;
 import dev.ravennest.client.feature.defense.DefenseTotalWidget;
 import dev.ravennest.client.feature.doorhitbox.DoorHitboxFeature;
@@ -45,6 +46,7 @@ public class RavenNestClient implements ClientModInitializer {
 		RavenNestConfig.HANDLER.load();
 		RavengardDetector.init();
 		SidebarWatcher.init();
+		DefenseBuff.init();
 		FeatureRegistry.register(ItemSellPriceFeature.INSTANCE);
 		FeatureRegistry.register(TrinketOutlineFeature.INSTANCE);
 		FeatureRegistry.register(MimicOutlineFeature.INSTANCE);

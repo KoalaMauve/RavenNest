@@ -281,10 +281,21 @@ public final class RavenNestConfigScreen {
 			}
 
 			if (feature == DefenseTotalFeature.INSTANCE) {
+				Option<Boolean> sentinelOption = subOption(feature, "defense_total.sentinel", true,
+					() -> RavenNestConfig.HANDLER.instance().defenseSentinelBuff,
+					enabled -> RavenNestConfig.HANDLER.instance().defenseSentinelBuff = enabled);
+				Option<Boolean> overchargeOption = subOption(feature, "defense_total.overcharge", true,
+					() -> RavenNestConfig.HANDLER.instance().defenseOverchargeBuff,
+					enabled -> RavenNestConfig.HANDLER.instance().defenseOverchargeBuff = enabled);
+				Option<Boolean> timerOption = subOption(feature, "defense_total.buff_timer", true,
+					() -> RavenNestConfig.HANDLER.instance().defenseBuffTimer,
+					enabled -> RavenNestConfig.HANDLER.instance().defenseBuffTimer = enabled);
+
 				hud.group(colorGroup(feature, "defense_total",
 					RavenNestConfig.DEFAULT_DEFENSE_TOTAL_COLOR,
 					() -> RavenNestConfig.HANDLER.instance().defenseTotalColor,
-					rgb -> RavenNestConfig.HANDLER.instance().defenseTotalColor = rgb));
+					rgb -> RavenNestConfig.HANDLER.instance().defenseTotalColor = rgb,
+					sentinelOption, overchargeOption, timerOption));
 				continue;
 			}
 
@@ -377,13 +388,18 @@ public final class RavenNestConfigScreen {
 			.build();
 	}
 
-	// a tick box refining a feature
+	// a tick box refining a feature, off by default
 	private static Option<Boolean> subOption(Feature feature, String key,
+		BooleanSupplier value, Consumer<Boolean> setValue) {
+		return subOption(feature, key, false, value, setValue);
+	}
+
+	private static Option<Boolean> subOption(Feature feature, String key, boolean defaultValue,
 		BooleanSupplier value, Consumer<Boolean> setValue) {
 		return Option.<Boolean>createBuilder()
 			.name(Component.translatable("ravennest.config." + key))
 			.description(OptionDescription.of(Component.translatable("ravennest.config." + key + ".description")))
-			.binding(false, value::getAsBoolean, setValue)
+			.binding(defaultValue, value::getAsBoolean, setValue)
 			.available(FeatureRegistry.isEnabled(feature))
 			.controller(TickBoxControllerBuilder::create)
 			.build();

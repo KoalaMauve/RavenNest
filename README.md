@@ -12,7 +12,7 @@ It adds information and visual overlays directly into the game's interface to ma
 
 ### HUD
 
-- **Total Defense**: defense of your armor and 4 accessory slots.
+- **Total Defense**: defense of your armor and 4 accessory slots. In dungeons, includes the Sentinel and Overcharge buffs, with the time left.
 - **Total Crowns**: sell value of your inventory.
 - **Weapon Charge Bar**: bow draw or staff/orb/tome reload, replacing the attack indicator.
 

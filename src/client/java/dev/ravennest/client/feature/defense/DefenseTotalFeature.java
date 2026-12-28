@@ -5,6 +5,7 @@ import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.List;
 
+import dev.ravennest.client.config.RavenNestConfig;
 import dev.ravennest.client.feature.Feature;
 import dev.ravennest.client.feature.FeatureRegistry;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -24,6 +25,8 @@ public final class DefenseTotalFeature implements Feature {
 	// the accessories are the 4 top left slots of the inventory
 	private static final int FIRST_ACCESSORY = 9;
 	private static final int LAST_ACCESSORY = 12;
+	// the gold chat color of Minecraft
+	private static final int BUFF_COLOR = 0xFFAA00;
 
 	// updated each tick, the HUD reads them several times per frame
 	private double total;
@@ -55,14 +58,25 @@ public final class DefenseTotalFeature implements Feature {
 		return total > 0;
 	}
 
-	// "<icon>123.4", the color only applies to the number, not to the icon
+	// "<icon>123.4", the color only applies to the number, not to the icon. During an ability buff, "<icon>160.4 ▲ 8s"
+	// all in gold, icon included
 	public Component getText(int color) {
-		String value = BigDecimal.valueOf(total).setScale(1, RoundingMode.HALF_UP).stripTrailingZeros().toPlainString();
+		// the buff is applied here rather than each tick, so that the value and the countdown always match
+		DefenseBuff.Active buff = DefenseBuff.current();
+		double shown = buff == null ? total : total * (1 + buff.percent() / 100);
+		String value = BigDecimal.valueOf(shown).setScale(1, RoundingMode.HALF_UP).stripTrailingZeros().toPlainString();
 		// without any item to copy the style from (HUD editor), the icon is drawn with the default one
 		Style style = iconStyle == null ? Style.EMPTY : iconStyle;
+		if (buff != null) {
+			value += " ▲";
+			if (RavenNestConfig.HANDLER.instance().defenseBuffTimer) {
+				value += " " + buff.remainingSecondsRoundedUp() + "s";
+			}
+		}
 		return Component.empty()
-			.append(DefenseAnalyzer.icon(style))
-			.append(Component.literal(value).withColor(color));
+			.append(DefenseAnalyzer.icon(buff == null ? style : style.withColor(BUFF_COLOR)))
+			.append(Component.literal(value)
+				.withColor(buff == null ? color : BUFF_COLOR));
 	}
 
 	private void update(Minecraft client) {
